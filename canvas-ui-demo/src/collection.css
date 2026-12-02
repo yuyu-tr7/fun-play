@@ -172,3 +172,17 @@
 /* Composite the perspective scene before blending the foreground title. */
 .collection-home .reel-stage{z-index:0;isolation:isolate}
 .collection-home .reel-overlay-title{z-index:40;mix-blend-mode:difference;color:#fff;isolation:auto}
+
+/* Keep the complete 01 image inside the animated edge mask. */
+.collection-home .reel-cover .collection-01-preview{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:5%;background:#173e49;overflow:hidden}
+.collection-home .reel-cover .collection-01-preview img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center;transform:none;filter:none}
+
+/* Preserve complete replacement covers within the moving card edges. */
+.collection-home .reel-cover .collection-swapped-preview{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:5%;background:#fff;overflow:hidden}
+.collection-home .reel-cover .collection-swapped-preview img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center;transform:none;filter:none}
+
+/* Full-bleed images retain their source proportions; strips deform the artwork itself. */
+.collection-home .reel-card:has(.bending-cover){aspect-ratio:auto;overflow:visible;clip-path:none;background:transparent}
+.collection-home .reel-card:has(.bending-cover)>.reel-cover{position:relative;inset:auto;height:auto;overflow:visible;background:transparent}
+.collection-home .reel-card:has(.bending-cover)>.reel-card-foot{position:relative;bottom:auto}
+.collection-home .bending-cover{display:block;width:100%;height:auto;overflow:visible}

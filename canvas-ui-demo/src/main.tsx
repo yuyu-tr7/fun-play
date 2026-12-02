@@ -1,3 +1,5 @@
+import { MarkCase } from './MarkCase';
+import { NodeCanvasCase } from './NodeCanvasCase';
 import { FramiaExperience } from './FramiaExperience';
 import React, { useState, useEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -40,10 +42,10 @@ function ParticleDemo(){
  return <><ParticleObject color="#e0e2e5" src="/particle-globe.glb" style={{height:'clamp(380px,50vw,620px)',width:'100%'}} count={7000} size={size} strength={strength} radius={100} spring={.85} damping={.32} swirl={.5} background="#0c0b09" orbit zoom={false} drift={.12} floatIntensity={.3} autoRotate={spin}/><div className="particle-controls"><label>Displacement <input aria-label="Particle displacement" type="range" min=".3" max="2.5" step=".1" value={strength} onChange={e=>setStrength(+e.target.value)}/></label><label>Point size <input aria-label="Particle size" type="range" min="1" max="3" step=".2" value={size} onChange={e=>setSize(+e.target.value)}/></label><button aria-pressed={spin} onClick={()=>setSpin(!spin)}>{spin?'Pause rotation':'Resume rotation'}</button></div></>
 }
 const collections = [
- {slug:'floating-type', title:'Floating type', category:'Typography', note:'Words with a sense of space.', number:'01'},
- {slug:'asciify', title:'A closer look', category:'ASCII', note:'Photography, translated into type.', number:'02'},
- {slug:'ascii-object', title:'Character study', category:'ASCII', note:'A familiar shape. An unfamiliar material.', number:'03'},
- {slug:'particle-object', title:'A world in particles', category:'Particles', note:'One planet. Thousands of points.', number:'04'},
+ {slug:'floating-type', title:'Node canvas', category:'Workflow design', note:'Connect ideas, models and media in one visual workflow.', number:'01'},
+ {slug:'asciify', title:'Framia landing page', category:'Web design', note:'A playful introduction to Framia and its creative tools.', number:'02'},
+ {slug:'ascii-object', title:'Asset library', category:'Product design', note:'Organize, discover and reuse your creative assets.', number:'03'},
+ {slug:'particle-object', title:'Mark', category:'Product & web design', note:'A place for the words and thoughts you want to keep.', number:'04'},
  {slug:'framia', title:'Framia MCP', category:'Interactive web', note:'Creative tools for any AI.', number:'05'},
 ];
 const collectionHref = (slug:string) => `/collections/${slug}`;
@@ -54,12 +56,19 @@ const Preview = React.memo(function Preview({slug}:{slug:string}) {
  if(slug==='asciify') return <div className="image-preview"><img src="/images/asciify-cover.png" style={{objectFit:'contain',background:'#ebede9'}} alt="Advanced Layouts — graphic design composition"/></div>;
  return <div className="object-preview"><AsciiObject src="/duck.glb" style={{height:'100%',width:'100%'}} background="" color="#8b7052" colored={false} cellSize={7} orbit={false} autoRotate/><span>Small things,<br/>many characters.</span></div>;
 });
+function BendingCover({src,alt,ratio=16/9,trimTop=0}:{src:string;alt:string;ratio?:number;trimTop?:number}) {
+ const height=1600/ratio;
+ return <svg className="bending-cover" viewBox={`0 0 1600 ${height}`} role="img" aria-label={alt} style={{aspectRatio:String(ratio)}}>
+  {Array.from({length:40},(_,i)=>{const y=i*height/40;return <svg key={i} data-bend-row={i} data-bend-height={height} x="0" y={y} width="1600" height={height/40+.35} viewBox={`0 ${y} 1600 ${height/40+.35}`} overflow="hidden"><image href={src} y={-trimTop} width="1600" height={height+trimTop} preserveAspectRatio="none"/></svg>})}
+ </svg>;
+}
 function CollectionReel({navigate}:{navigate:(e:React.MouseEvent<HTMLAnchorElement>,to:string)=>void}) {
  const root=useRef<HTMLElement>(null);
  const progress=0;
  const [active,setActive]=useState(0);
  useEffect(()=>{
   const cards=Array.from(root.current!.querySelectorAll<HTMLElement>('.reel-card'));
+  const bendRows=cards.map(card=>Array.from(card.querySelectorAll<SVGElement>('[data-bend-row]')));
   const labels=Array.from(root.current!.querySelectorAll<HTMLElement>('.reel-info'));
   const bar=root.current!.querySelector<HTMLElement>('.reel-progress i');
   const hover=cards.map(()=>({x:0,y:0,z:0,tx:0,ty:0,tz:0}));
@@ -69,7 +78,11 @@ function CollectionReel({navigate}:{navigate:(e:React.MouseEvent<HTMLAnchorEleme
     const drift=Math.max(-1.8,Math.min(1.8,velocity*.65));
     const bend=Math.min(1,Math.abs(o)) * 4;
     const edge=Array.from({length:17},(_,j)=>{const t=j/16;return {y:t*100,x:4*bend*t*(1-t)}});
-    card.style.clipPath=`polygon(${[...edge.map(({x,y})=>`${100-bend+x}% ${y}%`),...edge.slice().reverse().map(({x,y})=>`${x}% ${y}%`)].join(',')})`;
+    card.style.clipPath=bendRows[i].length?'none':`polygon(${[...edge.map(({x,y})=>`${100-bend+x}% ${y}%`),...edge.slice().reverse().map(({x,y})=>`${x}% ${y}%`)].join(',')})`;
+    if(bendRows[i].length){
+     const strength=reduced.matches?0:Math.min(1,Math.abs(o)*.7+Math.abs(velocity)*.14)*54;
+     bendRows[i].forEach((row,j)=>{const height=Number(row.dataset.bendHeight);const t=(j+.5)/40;const y=t*height;const x=4*strength*t*(1-t);const slope=4*strength*(1-2*t)/height;row.setAttribute('transform',`matrix(1 0 ${slope} 1 ${x-slope*y} 0)`)});
+    }
     card.style.transform=`translate(-50%, -50%) translateX(${Math.sin(o*.9)*-32}%) translateY(${o*118}%) translateZ(${28-Math.pow(Math.abs(o),1.4)*285+h.z*42}px) rotateX(${o*7+drift-h.y*3}deg) rotateY(${-5+o*24+h.x*3}deg) rotateZ(${-1+o*8-drift*.45}deg)`;card.style.opacity=String(Math.max(.28,1-Math.abs(o)*.23));card.style.zIndex=String(10-Math.round(Math.abs(o)*3))});
    labels.forEach((label,i)=>{
     const distance=i-p;
@@ -105,7 +118,7 @@ function CollectionReel({navigate}:{navigate:(e:React.MouseEvent<HTMLAnchorEleme
  return <section className="reel-scroll" ref={root} aria-label="Scroll through collections"><div className="reel-viewport">
  <div className="reel-intro"><span className="eyebrow">SELECTED EXPERIMENTS</span><div className="reel-title-spacer" aria-hidden="true"/><p>Type, texture & motion.<br/>Made to be played with.</p></div>
  <h1 className="reel-overlay-title">Digital Playground.</h1>
- <div className="reel-stage">{collections.map((c,i)=>{const offset=i-progress;return <a key={c.slug} className={`reel-card reel-${c.slug}`} href={collectionHref(c.slug)} onClick={e=>navigate(e,collectionHref(c.slug))} aria-label={`Explore ${c.title}`} style={{transform:`translate(-50%, -50%) translateX(${Math.sin(offset*.9)*-32}%) translateY(${offset*118}%) translateZ(${28-Math.pow(Math.abs(offset),1.4)*285}px) rotateX(${offset*7}deg) rotateY(${-5+offset*24}deg) rotateZ(${-1+offset*8}deg)`,opacity:Math.max(.28,1-Math.abs(offset)*.23),zIndex:10-Math.round(Math.abs(offset)*3)}} onFocus={()=>root.current&&window.scrollTo({top:root.current.offsetTop+i*(root.current.offsetHeight-window.innerHeight)/(collections.length-1),behavior:'smooth'})}><div className="reel-cover" style={{viewTransitionName:`art-${c.slug}`}}><Preview slug={c.slug}/></div><div className="reel-card-foot"><span>{c.number} — {c.title}</span><span>Open ↗</span></div></a>})}</div>
+ <div className="reel-stage">{collections.map((c,i)=>{const offset=i-progress;return <a key={c.slug} className={`reel-card reel-${c.slug}`} href={collectionHref(c.slug)} onClick={e=>navigate(e,collectionHref(c.slug))} aria-label={`Explore ${c.title}`} style={{transform:`translate(-50%, -50%) translateX(${Math.sin(offset*.9)*-32}%) translateY(${offset*118}%) translateZ(${28-Math.pow(Math.abs(offset),1.4)*285}px) rotateX(${offset*7}deg) rotateY(${-5+offset*24}deg) rotateZ(${-1+offset*8}deg)`,opacity:Math.max(.28,1-Math.abs(offset)*.23),zIndex:10-Math.round(Math.abs(offset)*3)}} onFocus={()=>root.current&&window.scrollTo({top:root.current.offsetTop+i*(root.current.offsetHeight-window.innerHeight)/(collections.length-1),behavior:'smooth'})}><div className="reel-cover" style={{viewTransitionName:`art-${c.slug}`}}>{c.slug==='floating-type'?<BendingCover src="/images/collection-01-cover.png" alt="Framia creative workflow canvas"/>:c.slug==='asciify'?<BendingCover src="/images/collection-02-cover.png" alt="Framia MCP — For any AI" ratio={3020/1593} trimTop={1600*11/3020}/>:c.slug==='framia'?<BendingCover src="/images/asciify-cover.png" alt="Advanced Layouts — graphic design composition"/>:c.slug==='ascii-object'?<BendingCover src="/images/collection-03-cover.png" alt="Framia asset library" ratio={1546/1026} trimTop={1600*2/1546}/>:c.slug==='particle-object'?<BendingCover src="/images/mark-website.png" alt="Mark — Keep what inspires you" ratio={1440/900}/>:<Preview slug={c.slug}/>}</div><div className="reel-card-foot"><span>{c.number} — {c.title}</span><span>Open ↗</span></div></a>})}</div>
  <div className="reel-info-window">{collections.map((c,i)=>{const offset=i-progress;return <div className="reel-info" key={c.slug} style={{transform:`translateY(${offset*32}px)`,visibility:i===active?'visible':'hidden',pointerEvents:i===active?'auto':'none'}} aria-hidden={i!==active}><span className="eyebrow">{c.category}</span><h2>{c.title}</h2><span className="reel-dash">—</span><p>{c.note}</p><a tabIndex={i===active?0:-1} href={collectionHref(c.slug)} onClick={e=>navigate(e,collectionHref(c.slug))} aria-label="View experiment"><span className="play-link-type" aria-hidden="true">{Array.from('View experiment').map((letter,j)=><span className="play-letter" key={j} style={{transitionDelay:`${j*12}ms`}}><span>{letter===' '?'\u00a0':letter}</span><span>{letter===' '?'\u00a0':letter}</span></span>)}</span><span className="play-link-arrow" aria-hidden="true">↗</span></a></div>})}</div>
  <div className="reel-blend-count" aria-label={`Collection ${active+1} of ${collections.length}`}><strong>{String(active+1).padStart(2,'0')}</strong><span>/ {String(collections.length).padStart(2,'0')}</span></div>
  <div className="reel-bottom"><span>SCROLL TO EXPLORE ↓</span><span className="reel-progress"><i style={{transform:`scaleX(${(progress+1)/collections.length})`}}/></span></div>
@@ -154,7 +167,7 @@ function App(){
  {!current?<>
  <CollectionReel navigate={navigate}/>
  </>:<>
- {current.slug==='framia'?<FramiaExperience/>:<CollectionDetail key={current.slug} current={current} navigate={navigate}/>}
+ {current.slug==='particle-object'?<MarkCase/>:current.slug==='floating-type'?<NodeCanvasCase/>:current.slug==='framia'?<FramiaExperience/>:<CollectionDetail key={current.slug} current={current} navigate={navigate}/>}
  </>}
  <footer><a href="/" onClick={e=>navigate(e,'/')}>Fun &amp; Play</a><p>Made for a moment of curiosity.</p><span className="footer-year">2026</span></footer>
  </main>
