@@ -1,3 +1,4 @@
+import { EnterCase } from './EnterCase';
 import { MarkCase } from './MarkCase';
 import { NodeCanvasCase } from './NodeCanvasCase';
 import { FramiaExperience } from './FramiaExperience';
@@ -41,15 +42,20 @@ function ParticleDemo(){
  const [strength,setStrength]=useState(1.2),[size,setSize]=useState(1.4),[spin,setSpin]=useState(true);
  return <><ParticleObject color="#e0e2e5" src="/particle-globe.glb" style={{height:'clamp(380px,50vw,620px)',width:'100%'}} count={7000} size={size} strength={strength} radius={100} spring={.85} damping={.32} swirl={.5} background="#0c0b09" orbit zoom={false} drift={.12} floatIntensity={.3} autoRotate={spin}/><div className="particle-controls"><label>Displacement <input aria-label="Particle displacement" type="range" min=".3" max="2.5" step=".1" value={strength} onChange={e=>setStrength(+e.target.value)}/></label><label>Point size <input aria-label="Particle size" type="range" min="1" max="3" step=".2" value={size} onChange={e=>setSize(+e.target.value)}/></label><button aria-pressed={spin} onClick={()=>setSpin(!spin)}>{spin?'Pause rotation':'Resume rotation'}</button></div></>
 }
-const collections = [
+const OpusEditor = React.lazy(() => import('./OpusEditor'));
+const allCollections = [
  {slug:'floating-type', title:'Node canvas', category:'Workflow design', note:'Connect ideas, models and media in one visual workflow.', number:'01'},
  {slug:'asciify', title:'Framia landing page', category:'Web design', note:'A playful introduction to Framia and its creative tools.', number:'02'},
- {slug:'ascii-object', title:'Asset library', category:'Product design', note:'Organize, discover and reuse your creative assets.', number:'03'},
- {slug:'particle-object', title:'Mark', category:'Product & web design', note:'A place for the words and thoughts you want to keep.', number:'04'},
- {slug:'framia', title:'Framia MCP', category:'Interactive web', note:'Creative tools for any AI.', number:'05'},
+ {slug:'particle-object', title:'Mark', category:'Product & web design', note:'A place for the words and thoughts you want to keep.', number:'03'},
+ {slug:'enter', title:'Enter', category:'Vibe coding', note:'Build a website with chat, preview and code in one workspace.', number:'04'},
+ {slug:'opus-clip', title:'OpusClip', category:'Video editing', note:'Edit clips with a transcript and timeline.', number:'05'},
+ {slug:'framia', title:'Framia MCP', category:'Interactive web', note:'Creative tools for any AI.', number:'06'},
 ];
+const collections = allCollections.filter(project => project.slug !== 'framia');
 const collectionHref = (slug:string) => `/collections/${slug}`;
 const Preview = React.memo(function Preview({slug}:{slug:string}) {
+ if(slug==='enter') return <BendingCover src="/images/vibe-preview.png" ratio={16/10} alt="Enter workspace showing the Common Ground collection preview"/>;
+ if(slug==='opus-clip') return <BendingCover src="/images/opus-monitor.png" ratio={1514/830} alt="OpusClip video editor on a desktop monitor"/>;
  if(slug==='framia') return <div className="image-preview"><img src="/images/framia-cover-v2.png" style={{objectFit:'contain',background:'#f5f4f0'}} alt="Framia MCP — For any AI"/></div>;
  if(slug==='particle-object') return <ParticleObject color="#e0e2e5" src="/particle-globe.glb" style={{height:'100%',width:'100%'}} count={6500} size={1.4} background="#0c0b09" orbit={false} zoom={false} drift={.12} floatIntensity={.3} autoRotate/>;
  if(slug==='floating-type') return <div className="type-preview"><Title3D/></div>;
@@ -118,7 +124,7 @@ function CollectionReel({navigate}:{navigate:(e:React.MouseEvent<HTMLAnchorEleme
  return <section className="reel-scroll" ref={root} aria-label="Scroll through collections"><div className="reel-viewport">
  <div className="reel-intro"><span className="eyebrow">SELECTED EXPERIMENTS</span><div className="reel-title-spacer" aria-hidden="true"/><p>Type, texture & motion.<br/>Made to be played with.</p></div>
  <h1 className="reel-overlay-title">Digital Playground.</h1>
- <div className="reel-stage">{collections.map((c,i)=>{const offset=i-progress;return <a key={c.slug} className={`reel-card reel-${c.slug}`} href={collectionHref(c.slug)} onClick={e=>navigate(e,collectionHref(c.slug))} aria-label={`Explore ${c.title}`} style={{transform:`translate(-50%, -50%) translateX(${Math.sin(offset*.9)*-32}%) translateY(${offset*118}%) translateZ(${28-Math.pow(Math.abs(offset),1.4)*285}px) rotateX(${offset*7}deg) rotateY(${-5+offset*24}deg) rotateZ(${-1+offset*8}deg)`,opacity:Math.max(.28,1-Math.abs(offset)*.23),zIndex:10-Math.round(Math.abs(offset)*3)}} onFocus={()=>root.current&&window.scrollTo({top:root.current.offsetTop+i*(root.current.offsetHeight-window.innerHeight)/(collections.length-1),behavior:'smooth'})}><div className="reel-cover" style={{viewTransitionName:`art-${c.slug}`}}>{c.slug==='floating-type'?<BendingCover src="/images/collection-01-cover.png" alt="Framia creative workflow canvas"/>:c.slug==='asciify'?<BendingCover src="/images/collection-02-cover.png" alt="Framia MCP — For any AI" ratio={3020/1593} trimTop={1600*11/3020}/>:c.slug==='framia'?<BendingCover src="/images/asciify-cover.png" alt="Advanced Layouts — graphic design composition"/>:c.slug==='ascii-object'?<BendingCover src="/images/collection-03-cover.png" alt="Framia asset library" ratio={1546/1026} trimTop={1600*2/1546}/>:c.slug==='particle-object'?<BendingCover src="/images/mark-website.png" alt="Mark — Keep what inspires you" ratio={1440/900}/>:<Preview slug={c.slug}/>}</div><div className="reel-card-foot"><span>{c.number} — {c.title}</span><span>Open ↗</span></div></a>})}</div>
+ <div className="reel-stage">{collections.map((c,i)=>{const offset=i-progress;return <a key={c.slug} className={`reel-card reel-${c.slug}`} href={collectionHref(c.slug)} onClick={e=>navigate(e,collectionHref(c.slug))} aria-label={`Explore ${c.title}`} style={{transform:`translate(-50%, -50%) translateX(${Math.sin(offset*.9)*-32}%) translateY(${offset*118}%) translateZ(${28-Math.pow(Math.abs(offset),1.4)*285}px) rotateX(${offset*7}deg) rotateY(${-5+offset*24}deg) rotateZ(${-1+offset*8}deg)`,opacity:Math.max(.28,1-Math.abs(offset)*.23),zIndex:10-Math.round(Math.abs(offset)*3)}} onFocus={()=>root.current&&window.scrollTo({top:root.current.offsetTop+i*(root.current.offsetHeight-window.innerHeight)/(collections.length-1),behavior:'smooth'})}><div className="reel-cover" style={{viewTransitionName:`art-${c.slug}`}}>{c.slug==='floating-type'?<BendingCover src="/images/collection-01-cover.png" alt="Framia creative workflow canvas"/>:c.slug==='asciify'?<BendingCover src="/images/collection-02-cover.png" alt="Framia MCP — For any AI" ratio={3020/1593} trimTop={1600*11/3020}/>:c.slug==='framia'?<BendingCover src="/images/asciify-cover.png" alt="Advanced Layouts — graphic design composition"/>:c.slug==='particle-object'?<BendingCover src="/images/mark-website.png" alt="Mark — Keep what inspires you" ratio={1440/900}/>:<Preview slug={c.slug}/>}</div><div className="reel-card-foot"><span>{c.number} — {c.title}</span><span>Open ↗</span></div></a>})}</div>
  <div className="reel-info-window">{collections.map((c,i)=>{const offset=i-progress;return <div className="reel-info" key={c.slug} style={{transform:`translateY(${offset*32}px)`,visibility:i===active?'visible':'hidden',pointerEvents:i===active?'auto':'none'}} aria-hidden={i!==active}><span className="eyebrow">{c.category}</span><h2>{c.title}</h2><span className="reel-dash">—</span><p>{c.note}</p><a tabIndex={i===active?0:-1} href={collectionHref(c.slug)} onClick={e=>navigate(e,collectionHref(c.slug))} aria-label="View experiment"><span className="play-link-type" aria-hidden="true">{Array.from('View experiment').map((letter,j)=><span className="play-letter" key={j} style={{transitionDelay:`${j*12}ms`}}><span>{letter===' '?'\u00a0':letter}</span><span>{letter===' '?'\u00a0':letter}</span></span>)}</span><span className="play-link-arrow" aria-hidden="true">↗</span></a></div>})}</div>
  <div className="reel-blend-count" aria-label={`Collection ${active+1} of ${collections.length}`}><strong>{String(active+1).padStart(2,'0')}</strong><span>/ {String(collections.length).padStart(2,'0')}</span></div>
  <div className="reel-bottom"><span>SCROLL TO EXPLORE ↓</span><span className="reel-progress"><i style={{transform:`scaleX(${(progress+1)/collections.length})`}}/></span></div>
@@ -160,16 +166,22 @@ function App(){
  const [path,setPath]=useState(window.location.pathname);
  useEffect(()=>{const update=()=>setPath(window.location.pathname);window.addEventListener('popstate',update);return()=>window.removeEventListener('popstate',update)},[]);
  const navigate=(e:React.MouseEvent<HTMLAnchorElement>,to:string)=>{if(to.startsWith('http'))return;if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();const update=()=>{history.pushState({},'',to);flushSync(()=>setPath(to));window.scrollTo({top:0,behavior:'instant'})};if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.startViewTransition(update)}else update()};
- const current=collections.find(c=>path===`/collections/${c.slug}`);
+ const current=allCollections.find(c=>path===`/collections/${c.slug}`);
  useEffect(()=>{document.title=current?`${current.title} — Fun & Play`:'Collections — Fun & Play'},[current]);
  return <main className={current?`collection-page detail-${current.slug}`:'collection-home'}>
  <header className="masthead"><a className="wordmark" href="/" onClick={e=>navigate(e,'/')}>Fun &amp; Play</a><a className="collection-nav" href="/" onClick={e=>navigate(e,'/')}>{current?'← All collections':'Interactive design experiments'}{!current&&<i/>}</a></header>
  {!current?<>
  <CollectionReel navigate={navigate}/>
  </>:<>
- {current.slug==='particle-object'?<MarkCase/>:current.slug==='floating-type'?<NodeCanvasCase/>:current.slug==='framia'?<FramiaExperience/>:<CollectionDetail key={current.slug} current={current} navigate={navigate}/>}
+ {current.slug==='enter'?<EnterCase/>:current.slug==='opus-clip'?<article className="project-detail"><header className="project-title"><span>SELECTED PROJECT / {current.number}</span><h1>{current.title}</h1></header><img className="opus-editor-still" src="/images/opus-monitor.png" width="1514" height="830" alt="Desktop monitor displaying the OpusClip editing workspace"/><img loading="lazy" className="opus-editor-still" src="/images/opus-editor.png" width="2884" height="1778" alt="OpusClip editor showing transcript text, a captioned podcast clip and timeline tracks for text, transitions and B-roll"/><React.Suspense fallback={<div className="opus-editor-preview"/>}><OpusEditor/></React.Suspense><a className="try-link" href="https://www.opus.pro/">Visit OpusClip ↗</a></article>:current.slug==='particle-object'?<MarkCase/>:current.slug==='floating-type'?<NodeCanvasCase/>:current.slug==='framia'?<FramiaExperience/>:<CollectionDetail key={current.slug} current={current} navigate={navigate}/>}
  </>}
  <footer><a href="/" onClick={e=>navigate(e,'/')}>Fun &amp; Play</a><p>Made for a moment of curiosity.</p><span className="footer-year">2026</span></footer>
  </main>
+}
+if (window.location.pathname === '/collections/ascii-object') {
+ history.replaceState(history.state, '', collectionHref('floating-type') + window.location.search + '#asset-library');
+}
+if (window.location.pathname === '/collections/vibe-coding') {
+ history.replaceState(history.state, '', collectionHref('enter') + location.search + location.hash);
 }
 createRoot(document.getElementById('root')!).render(<App/>);

@@ -186,3 +186,18 @@
 .collection-home .reel-card:has(.bending-cover)>.reel-cover{position:relative;inset:auto;height:auto;overflow:visible;background:transparent}
 .collection-home .reel-card:has(.bending-cover)>.reel-card-foot{position:relative;bottom:auto}
 .collection-home .bending-cover{display:block;width:100%;height:auto;overflow:visible}
+
+.opus-editor-preview {
+ display: block;
+ width: 100%;
+ height: auto;
+ aspect-ratio: 1200 / 744;
+ background: #171514;
+}
+
+.opus-editor-still {
+ display: block;
+ width: 100%;
+ height: auto;
+ margin-bottom: clamp(24px, 4vw, 56px);
+}
