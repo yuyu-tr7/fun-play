@@ -1,0 +1,18 @@
+import { ProjectHeading } from './Portfolio';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import './opus-case.css';
+const OpusEditor=lazy(()=>import('./OpusEditor'));
+const chapters=[{id:'overview',label:'Overview',image:'opus-monitor.png'},{id:'workspace',label:'Editing workspace',image:'opus-editor.png'},{id:'motion',label:'Editor in motion',image:'opus-editor.png'}];
+export function OpusCase(){
+ const [active,setActive]=useState('overview');
+ useEffect(()=>{const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting)setActive(entry.target.id.replace('opus-',''))},{rootMargin:'-10% 0px -50% 0px'});document.querySelectorAll('[data-opus-section]').forEach(el=>observer.observe(el));return()=>observer.disconnect()},[]);
+ return <article className="project-detail opus-case"><ProjectHeading slug="opus-clip"/><div className="project-layout">
+ <aside className="project-facts"><div className="fact-about"><span>About</span><p>A video editing workspace that brings the transcript, clip preview and timeline into one view. Refine the words, captions and visual sequence while keeping the clip in sight.</p></div><dl><div><dt>Collection</dt><dd>Video editing</dd></div><div><dt>Product</dt><dd>OpusClip</dd></div><div><dt>Focus</dt><dd>Transcript & timeline</dd></div></dl><a className="try-link" href="https://www.opus.pro/" target="_blank" rel="noreferrer">Visit OpusClip ↗</a><p className="fact-foot">Workspace views and an animated editor demonstration.</p></aside>
+ <div className="project-media">
+ <section id="opus-overview" data-opus-section className="project-panel"><div className="panel-caption"><span>01 / OVERVIEW</span><span>OPUSCLIP</span></div><a className="opus-capture" href="/images/opus-monitor.png" target="_blank" rel="noreferrer"><img src="/images/opus-monitor.png" width="1514" height="830" alt="OpusClip editing workspace on a desktop monitor"/></a><div className="opus-copy"><h2>The editing workspace</h2><p>The transcript and vertical preview stay visible above the timeline.</p></div></section>
+ <section id="opus-workspace" data-opus-section className="project-panel"><div className="panel-caption"><span>02 / EDITING WORKSPACE</span><span>TRANSCRIPT · PREVIEW · TIMELINE</span></div><a className="opus-capture" href="/images/opus-editor.png" target="_blank" rel="noreferrer"><img loading="lazy" src="/images/opus-editor.png" width="2884" height="1778" alt="OpusClip editor with transcript text, a captioned podcast clip and timeline tracks"/></a><div className="opus-copy"><h2>Transcript, captions and tracks</h2><p>The transcript sits beside the vertical preview. Below, tracks for text, transitions and B-roll show how each element fits into the edit.</p></div></section>
+ <section id="opus-motion" data-opus-section className="project-panel"><div className="panel-caption"><span>03 / EDITOR IN MOTION</span><span>ANIMATED DEMONSTRATION</span></div><Suspense fallback={<div className="opus-editor-preview" role="status" aria-label="Loading editor demonstration"/>}><OpusEditor/></Suspense></section>
+ <div className="project-next"><span>EXPLORE THE PRODUCT</span><a href="https://www.opus.pro/" target="_blank" rel="noreferrer"><h2>Visit OpusClip <span>↗</span></h2></a><a className="back-index" href="/">Back to all collections</a></div></div>
+ <nav className="project-index" aria-label="OpusClip sections">{chapters.map((c,i)=><a key={c.id} href={`#opus-${c.id}`} aria-label={c.label} aria-current={active===c.id?'location':undefined}><span className="index-rule"/><span className="index-tooltip">{c.label}</span><span className="index-tile"><img src={`/images/${c.image}`} alt=""/></span><span className="index-name">0{i+1}</span></a>)}</nav>
+ </div></article>
+}

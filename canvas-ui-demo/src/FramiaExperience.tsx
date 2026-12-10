@@ -1,21 +1,107 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { ProjectHeading } from './Portfolio';
 import './framia-experience.css';
 
-const liveUrl='https://framia.converge.ai/plugin/?entry_source=home_header_mcp';
-const scenes=[
- {id:'opening',image:'hero',title:'Framia MCP, for any AI',label:'Opening',text:'The opening puts the product name, supported platforms and creative examples in the same frame. Floating images cross the headline, so the page introduces what Framia makes before explaining how it connects.'},
- {id:'setup',image:'install',title:'Connect to your tools',label:'Installation',text:'Setup moves into a quieter, structured layout. Plugin, CLI and MCP are separate entry points into the same sequence: install, authorize, then invoke. Each step stays visible so visitors can understand the whole process before leaving the page.'},
- {id:'walkthrough',image:'tutorial',title:'Install. Authorize. Invoke.',label:'Walkthrough',text:'The walkthrough revisits setup as a visual sequence. Scrolling advances the active step alongside an interface example, giving each action its own moment without sending visitors through another page.'},
- {id:'conversation',image:'workflow',title:'From conversation to canvas',label:'Workflow',text:'This is the central product story. A request starts in Codex, passes through Framia and becomes visual work. The connections make that handoff visible. The results then sit on a canvas, ready for the next step.'},
- {id:'results',image:'gallery',title:'A space for the results',label:'Gallery',text:'A single result gives way to a wider field of images. The change in scale moves the page from explaining a workflow to showing its creative range. Different formats and compositions share the same space.'},
- {id:'closing',image:'closing',title:'Your next idea starts here.',label:'Closing',text:'The closing screen uses a collage of work as its background. After the setup and workflow explanation, the page ends with one clear action: try Framia.'},
+const liveUrl = 'https://framia.converge.ai/plugin/?entry_source=home_header_mcp';
+const setupUrl = liveUrl + '#plugin-mcp-setup';
+
+const sections = [
+  {id: 'plugin-hero', label: 'Introduction', image: '/images/collection-02-cover.png'},
+  {id: 'plugin-mcp-setup', label: 'Installation', image: '/images/framia-live/install.png'},
+  {id: 'plugin-tutorial', label: 'How it works', image: '/images/framia-live/tutorial.png'},
+  {id: 'plugin-value', label: 'From conversation to canvas', image: '/images/framia-live/workflow.png'},
+  {id: 'plugin-showcase', label: 'The result', image: '/images/framia-live/gallery.png'},
+  {id: 'plugin-closing', label: 'Try Framia', image: '/images/framia-live/closing.png'},
+] as const;
+
+const steps = [
+  {title: 'Install', copy: 'In the setup guide, choose Plugin, CLI or MCP and use the instructions for your AI platform.'},
+  {title: 'Sign in and authorize', copy: 'Open the Framia authorization page, sign in, select your workspace and review the requested permissions.'},
+  {title: 'Invoke Framia', copy: 'Return to your conversation, call Framia and describe what you want to make.'},
 ];
-export function FramiaExperience(){
- const [active,setActive]=useState('mcp-opening');
- useEffect(()=>{const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting)setActive(entry.target.id)},{rootMargin:'-15% 0px -55% 0px'});document.querySelectorAll('[data-mcp-scene]').forEach(el=>observer.observe(el));return()=>observer.disconnect()},[]);
- return <article className="project-detail mcp-case"><header className="project-title"><span>SELECTED PROJECT / 06</span><h1>Framia MCP</h1></header><div className="project-layout">
- <aside className="project-facts"><div className="fact-about"><span>About</span><p>A landing page introducing Framia inside the AI tools people already use. From setup and authorization to a conversation, a canvas and the finished work.</p></div><dl><div><dt>Collection</dt><dd>Interactive web</dd></div><div><dt>Product</dt><dd>Framia MCP</dd></div><div><dt>Format</dt><dd>Live-page captures</dd></div></dl><a className="try-link" href={liveUrl} target="_blank" rel="noreferrer">Visit live site ↗</a><p className="fact-foot">Screens captured from the live site. Explore the original for the full motion and setup flow.</p></aside>
- <div className="project-media"><section className="mcp-introduction"><span className="mcp-eyebrow">WEB DESIGN / PRODUCT STORY</span><h2>Creative work,<br/>from the conversation.</h2><p>A page that introduces Framia MCP, explains how to connect it, and shows what happens after the first request.</p><div className="mcp-overview-grid"><div><span>The brief</span><p>Introduce a creative tool that lives inside other AI platforms. Make the connection understandable before asking someone to install it.</p></div><div><span>The page</span><p>Start with the work, explain setup, follow a request into the canvas, then return to the work at the end.</p></div></div><div className="mcp-storyline"><span>Discover</span><i>→</i><span>Connect</span><i>→</i><span>Create</span><i>→</i><span>Explore</span></div></section>{scenes.map((scene,i)=><section key={scene.id} id={`mcp-${scene.id}`} data-mcp-scene className="project-panel"><div className="panel-caption"><span>{String(i+1).padStart(2,'0')} / {scene.label.toUpperCase()}</span><span>FRAMIA MCP</span></div><figure><a className="mcp-capture" href={`/images/framia-live/${scene.image}.png`} target="_blank" rel="noreferrer" aria-label={`View ${scene.label.toLowerCase()} screenshot at full size`}><img src={`/images/framia-live/${scene.image}.png`} alt={`${scene.label} section of the Framia MCP website`} loading={i===0?'eager':'lazy'}/></a><figcaption><h2>{scene.title}</h2><p>{scene.text}</p><a href={`/images/framia-live/${scene.image}.png`} target="_blank" rel="noreferrer">View full image ↗</a></figcaption></figure>{scene.id==='setup'&&<ol className="mcp-setup-summary"><li><span>01</span><div>Install<p>Choose Plugin, CLI or MCP on the live page.</p></div></li><li><span>02</span><div>Authorize<p>Sign in and choose a workspace and permissions.</p></div></li><li><span>03</span><div>Invoke<p>Start a Framia task in your existing conversation.</p></div></li></ol>}</section>)}<section className="mcp-design-notes"><span className="mcp-eyebrow">DESIGN NOTES</span><h2>One story, different tempos.</h2><div><h3>Type carries the message</h3><p>Large headlines introduce each idea. Smaller labels and short instructions take over when the visitor needs to act.</p></div><div><h3>Motion explains the handoff</h3><p>The workflow uses movement and connections to show how a conversation becomes a result. The gallery then opens up the space around that result.</p></div><div><h3>The work stays in view</h3><p>Images appear at the beginning, throughout the workflow and in the final collage. They give the technical setup a visible purpose.</p></div></section><div className="mcp-preview-note">This case study uses captures from the live website. Open the live experience to explore the scroll interactions and installation flow.</div><div className="project-next"><span>EXPLORE THE LIVE EXPERIENCE</span><a href={liveUrl} target="_blank" rel="noreferrer"><h2>Visit Framia <span>↗</span></h2></a><a className="back-index" href="/">Back to all collections</a></div></div>
- <nav className="project-index" aria-label="MCP page sections">{scenes.map((scene,i)=><a key={scene.id} href={`#mcp-${scene.id}`} aria-label={scene.label} aria-current={active===`mcp-${scene.id}`?'location':undefined}><span className="index-rule"/><span className="index-tooltip">{scene.label}</span><span className="index-tile"><img src={`/images/framia-live/${scene.image}.png`} alt=""/></span><span className="index-name">{String(i+1).padStart(2,'0')}</span></a>)}</nav>
- </div></article>
+
+function Capture({src, alt, hero = false}: {src: string; alt: string; hero?: boolean}) {
+  return <a className={'mcp-capture' + (hero ? ' mcp-hero-capture' : '')} href={src} target="_blank" rel="noreferrer">
+    <img src={src} alt={alt} loading={hero ? 'eager' : 'lazy'} width={hero ? 3020 : 1440} height={hero ? 1604 : 900}/>
+  </a>;
+}
+
+export function FramiaExperience() {
+  const root = useRef<HTMLElement>(null);
+  const [active, setActive] = useState<string>(sections[0].id);
+
+  useEffect(() => {
+    const panels = root.current!.querySelectorAll('[data-mcp-section]');
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
+    }, {rootMargin: '-15% 0px -55% 0px'});
+    panels.forEach(panel => {
+      observer.observe(panel);
+      if ('#' + panel.id === location.hash) panel.scrollIntoView();
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  return <article ref={root} className="project-detail mcp-case">
+    <ProjectHeading slug="asciify"/>
+    <div className="project-layout">
+      <aside className="project-facts">
+        <div className="fact-about"><span>About</span><p>A landing page and setup guide for using Framia inside the AI conversation you already have open.</p></div>
+        <dl><div><dt>Collection</dt><dd>Creative workflows</dd></div><div><dt>Focus</dt><dd>Product introduction & setup</dd></div></dl>
+        <a className="try-link" href={liveUrl} target="_blank" rel="noreferrer">Visit live site ↗</a>
+      </aside>
+
+      <div className="project-media">
+        <section id="plugin-hero" data-mcp-section className="project-panel">
+          <div className="panel-caption"><span>LANDING PAGE</span><span>FRAMIA MCP</span></div>
+          <Capture src={sections[0].image} alt="Framia MCP landing page with floating creative work and AI platform icons" hero/>
+          <div className="mcp-chapter-copy">
+            <h2>Framia MCP for any AI</h2>
+            <p>Create images and videos in the AI conversation you already use. Connect your platform, make a first result, then continue on the canvas.</p>
+            <a href="#plugin-mcp-setup">See how to install ↓</a>
+          </div>
+        </section>
+
+        <section id="plugin-mcp-setup" data-mcp-section className="project-panel mcp-setup">
+          <div className="mcp-chapter-copy">
+            <h2>Connect to your AI</h2>
+            <p>Framia offers three setup methods. The guide on the live site has the platform-specific instructions.</p>
+            <ul className="mcp-methods" aria-label="Installation methods"><li>Plugin</li><li>CLI</li><li>MCP</li></ul>
+          </div>
+          <ol className="mcp-steps">{steps.map(step => <li key={step.title}><h3>{step.title}</h3><p>{step.copy}</p></li>)}</ol>
+          <a className="mcp-setup-link" href={setupUrl} target="_blank" rel="noreferrer">Open the installation guide ↗</a>
+        </section>
+
+        <section id="plugin-tutorial" data-mcp-section className="project-panel">
+          <div className="mcp-chapter-copy"><h2>How it works</h2><p>The walkthrough shows the connection in three steps, from installing Framia to asking it to create something in chat.</p></div>
+          <Capture src={sections[2].image} alt="Framia walkthrough showing the sign-in and authorization step"/>
+          <div className="mcp-chapter-copy mcp-after-capture"><a href={liveUrl + '#plugin-tutorial'} target="_blank" rel="noreferrer">Play the walkthrough on the live site ↗</a></div>
+        </section>
+
+        <section id="plugin-value" data-mcp-section className="project-panel">
+          <div className="mcp-chapter-copy"><h2>From conversation to canvas</h2><p>In the Codex example, a description goes through the Framia plugin. The resulting images appear as connected nodes you can keep working with.</p></div>
+          <Capture src={sections[3].image} alt="Codex connected to the Framia plugin and two generated images on the canvas"/>
+        </section>
+
+        <section id="plugin-showcase" data-mcp-section className="project-panel">
+          <div className="mcp-chapter-copy"><h2>The result</h2><p>The gallery shows the range of visual work the conversation can lead to, from editorial images to graphic compositions.</p></div>
+          <Capture src={sections[4].image} alt="Gallery of visual work including photography and graphic compositions"/>
+        </section>
+
+        <section id="plugin-closing" data-mcp-section className="project-panel">
+          <Capture src={sections[5].image} alt="Closing collage from the Framia landing page"/>
+          <div className="mcp-chapter-copy mcp-after-capture"><h2>Try Framia</h2><a href={setupUrl} target="_blank" rel="noreferrer">Choose your setup method ↗</a></div>
+        </section>
+      </div>
+
+      <nav className="project-index" aria-label="Framia page sections">
+        {sections.map((section, index) => <a key={section.id} href={'#' + section.id} aria-label={section.label} aria-current={active === section.id ? 'location' : undefined}>
+          <span className="index-rule" aria-hidden="true"/>
+          <span className="index-tooltip">{section.label}</span>
+          <span className="index-tile">{section.id === 'plugin-mcp-setup' ? <span>↓</span> : <img src={section.image} alt="" loading="lazy"/>}</span>
+          <span className="index-name">{String(index + 1).padStart(2, '0')}</span>
+        </a>)}
+      </nav>
+    </div>
+  </article>;
 }

@@ -1,13 +1,14 @@
+import { ProjectHeading } from './Portfolio';
 import { useEffect, useRef, useState } from 'react';
 
 const chapters = [
- { id: 'brief', label: 'The brief', title: 'Start with a page you can picture',
+ { id: 'brief', label: 'The brief', title: 'The catalogue brief',
    image: '/images/enter-workspace.webp', alt: 'Enter editor with a conversation on the left and a live website preview on the right',
    copy: 'A brief for a collection site might start with a few product photos and a request for a simple catalogue. In Enter, those references can go straight into the conversation. The first build gives you a page to react to.' },
- { id: 'preview', label: 'Website preview', title: 'Give feedback on the first draft',
+ { id: 'preview', label: 'Website preview', title: 'Review the first draft',
    image: '/images/vibe-preview.png', alt: 'Common Ground furniture catalogue beside a conversation with image references',
    copy: 'In the Common Ground study, adding reference images gives the next request a clear direction. The catalogue stays beside the conversation, with its product grid and filters in view as you decide what to change.' },
- { id: 'code', label: 'Code view', title: 'Follow a change into the code',
+ { id: 'code', label: 'Code view', title: 'Inspect the page in code',
    image: '/images/vibe-code.png', alt: 'Enter file tree and HeroSection.tsx open beside the same conversation',
    copy: 'When a detail needs a closer look, switch the preview to code. Here, HeroSection.tsx is open beside the same conversation. You can inspect the component, review the changes, then return to the page before publishing.' },
 ];
@@ -28,7 +29,7 @@ export function EnterCase() {
  }, []);
 
  return <article ref={root} className="project-detail node-case" id="top">
-  <header className="project-title"><span>SELECTED PROJECT / 04</span><h1>Enter</h1></header>
+  <ProjectHeading slug="enter"/>
   <div className="project-layout">
    <aside className="project-facts">
     <div className="fact-about"><span>About</span><p>Enter is a workspace for building websites and apps through conversation. This study follows a catalogue from its first visual references to the code behind the page.</p></div>
