@@ -25,6 +25,7 @@ const accents: Partial<Record<number, 'split' | 'tab' | 'orbit'>> = {
 
 export function TypeDrop() {
   const field = useRef<HTMLDivElement>(null);
+  const resetButton = useRef<HTMLButtonElement>(null);
   const replay = useRef<() => void>(() => {});
 
   useEffect(() => {
@@ -70,7 +71,7 @@ export function TypeDrop() {
       if (nextRelease < releases.length || joint || bodies.some(body => !body.isSleeping)) frame = requestAnimationFrame(tick);
     }
     function wake() {
-      if (frame || !visible || motion.matches) return;
+      if (frame || !started || !visible || motion.matches) return;
       last = performance.now();
       elapsed = 0;
       frame = requestAnimationFrame(tick);
@@ -110,7 +111,7 @@ export function TypeDrop() {
           return release;
         });
       }
-      elements.forEach(element => { element.disabled = drop; });
+      elements.forEach(element => { element.disabled = !started || drop; });
       const cols = Math.max(1, Math.floor(width / (size * 1.06)));
       const rows = Math.ceil(letters.length / cols);
       bodies = letters.map(([letter, shape], i) => {
@@ -203,15 +204,21 @@ export function TypeDrop() {
       Body.setAngularVelocity(body,direction * .08);
       wake();
     }
-    replay.current = () => { started = true; layout(!motion.matches); };
+    replay.current = () => layout(!motion.matches);
+    function startAtBottom() {
+      const page = document.scrollingElement;
+      if (started || !page || page.scrollHeight - page.scrollTop - page.clientHeight > 2) return;
+      started = true;
+      if (resetButton.current) resetButton.current.disabled = false;
+      replay.current();
+    }
     const resize = new ResizeObserver(() => {
       if (width !== stage.clientWidth || height !== stage.clientHeight) layout(started && !motion.matches);
     });
     const visibility = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (!visible) { cancelAnimationFrame(frame); frame = 0; }
-      else if (!started) replay.current();
-      else wake();
+      else { startAtBottom(); wake(); }
     }, {threshold: .22});
     const updateMotion = () => { cancelAnimationFrame(frame); frame = 0; layout(started && !motion.matches); };
     const leave = () => { mouseSample = undefined; hovered = undefined; };
@@ -226,11 +233,16 @@ export function TypeDrop() {
     layout(false);
     resize.observe(stage);
     visibility.observe(stage);
-    if (location.hash === '#type-drop') stage.closest('section')?.scrollIntoView();
+    window.addEventListener('scroll',startAtBottom,{passive:true});
+    window.addEventListener('resize',startAtBottom);
+    if (location.hash === '#type-drop') window.scrollTo(0, document.documentElement.scrollHeight);
+    startAtBottom();
     return () => {
       cancelAnimationFrame(frame);
       resize.disconnect();
       visibility.disconnect();
+      window.removeEventListener('scroll',startAtBottom);
+      window.removeEventListener('resize',startAtBottom);
       motion.removeEventListener('change',updateMotion);
       stage.removeEventListener('pointerleave',leave);
       stage.removeEventListener('pointerdown',grab);
@@ -253,7 +265,7 @@ export function TypeDrop() {
       </button>)}
     </div>
     <div className="type-drop-controls">
-      <button type="button" className="type-drop-reset" aria-label="Drop the letters again" onClick={() => replay.current()}>
+      <button type="button" ref={resetButton} disabled className="type-drop-reset" aria-label="Drop the letters again" onClick={() => replay.current()}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M4 10a8 8 0 1 1 .6 6M4 4v6h6"/>
         </svg>
