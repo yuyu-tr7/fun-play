@@ -25,8 +25,6 @@ const accents: Partial<Record<number, 'split' | 'tab' | 'orbit'>> = {
 
 export function TypeDrop() {
   const field = useRef<HTMLDivElement>(null);
-  const resetButton = useRef<HTMLButtonElement>(null);
-  const replay = useRef<() => void>(() => {});
 
   useEffect(() => {
     const stage = field.current!;
@@ -62,6 +60,7 @@ export function TypeDrop() {
         while (nextRelease < releases.length && releases[nextRelease].at <= dropTime) {
           const {index} = releases[nextRelease++];
           elements[index].disabled = false;
+          elements[index].removeAttribute('data-poised');
           Composite.add(engine.world, bodies[index]);
         }
         Engine.update(engine, step);
@@ -102,7 +101,7 @@ export function TypeDrop() {
           const j = Math.floor(Math.random() * (i + 1));
           [order[i], order[j]] = [order[j], order[i]];
         }
-        // Short pairs and trios separated by longer gaps, in different lanes on every replay.
+        // Short pairs and trios separated by longer gaps, in different lanes each time.
         const gaps = [220, 90, 370, 150, 80, 320];
         let at = 0;
         releases = order.map((index, beat) => {
@@ -111,7 +110,10 @@ export function TypeDrop() {
           return release;
         });
       }
-      elements.forEach(element => { element.disabled = !started || drop; });
+      elements.forEach(element => {
+        element.disabled = !started || drop;
+        element.removeAttribute('data-poised');
+      });
       const cols = Math.max(1, Math.floor(width / (size * 1.06)));
       const rows = Math.ceil(letters.length / cols);
       bodies = letters.map(([letter, shape], i) => {
@@ -204,23 +206,47 @@ export function TypeDrop() {
       Body.setAngularVelocity(body,direction * .08);
       wake();
     }
-    replay.current = () => layout(!motion.matches);
     function startAtBottom() {
       const page = document.scrollingElement;
-      if (started || !page || page.scrollHeight - page.scrollTop - page.clientHeight > 2) return;
+      if (started || !page) return;
+      const remaining = Math.max(0, page.scrollHeight - page.scrollTop - page.clientHeight);
+      const entered = page.clientHeight - stage.getBoundingClientRect().top;
+      const approach = Math.min(1, Math.max(0, entered / Math.max(1, entered + remaining)));
+      if (!motion.matches && approach > 0) {
+        // Preview the same bodies that will enter the simulation, so release
+        // preserves the exact position and tilt from the final scroll frame.
+        const lanes = [.39, .64, .24];
+        releases.slice(0, lanes.length).forEach(({index}, i) => {
+          const body = bodies[index];
+          const progress = Math.max(0, (approach - i * .09) / (1 - i * .09));
+          const eased = progress * progress * (3 - 2 * progress);
+          Body.setPosition(body, {
+            x: width * lanes[i],
+            y: size * (-.48 + eased * (1.48 - i * .24)),
+          });
+          elements[index].toggleAttribute('data-poised', progress > 0);
+        });
+        draw();
+      } else if (!motion.matches) {
+        releases.slice(0, 3).forEach(({index}) => elements[index].removeAttribute('data-poised'));
+      }
+      if (remaining > 2) return;
       started = true;
-      if (resetButton.current) resetButton.current.disabled = false;
-      replay.current();
+      if (motion.matches) layout(false);
+      else wake();
     }
     const resize = new ResizeObserver(() => {
-      if (width !== stage.clientWidth || height !== stage.clientHeight) layout(started && !motion.matches);
+      if (width !== stage.clientWidth || height !== stage.clientHeight) {
+        layout(!motion.matches);
+        startAtBottom();
+      }
     });
     const visibility = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (!visible) { cancelAnimationFrame(frame); frame = 0; }
       else { startAtBottom(); wake(); }
     }, {threshold: .22});
-    const updateMotion = () => { cancelAnimationFrame(frame); frame = 0; layout(started && !motion.matches); };
+    const updateMotion = () => { cancelAnimationFrame(frame); frame = 0; layout(!motion.matches); startAtBottom(); };
     const leave = () => { mouseSample = undefined; hovered = undefined; };
     stage.addEventListener('pointerleave',leave);
     stage.addEventListener('pointerdown',grab);
@@ -230,7 +256,7 @@ export function TypeDrop() {
     stage.addEventListener('pointercancel',end);
     stage.addEventListener('click',nudge);
     motion.addEventListener('change',updateMotion);
-    layout(false);
+    layout(!motion.matches);
     resize.observe(stage);
     visibility.observe(stage);
     window.addEventListener('scroll',startAtBottom,{passive:true});
@@ -263,13 +289,6 @@ export function TypeDrop() {
         aria-label={letter === '.' ? 'Move the period' : 'Move ' + letter}>
         {letter}
       </button>)}
-    </div>
-    <div className="type-drop-controls">
-      <button type="button" ref={resetButton} disabled className="type-drop-reset" aria-label="Drop the letters again" onClick={() => replay.current()}>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M4 10a8 8 0 1 1 .6 6M4 4v6h6"/>
-        </svg>
-      </button>
     </div>
   </section>;
 }

@@ -201,3 +201,111 @@
  height: auto;
  margin-bottom: clamp(24px, 4vw, 56px);
 }
+
+/* Keep the title, reel and project notes within one reading area on wide displays. */
+@media (min-width: 1600px) {
+  .collection-home {
+    --home-gutter: clamp(64px, 4vw, 144px);
+    --home-title-size: clamp(96px, min(5.8vw, 10svh), 148px);
+  }
+  .collection-home .masthead { inset-inline: var(--home-gutter); }
+  .collection-home > footer { margin-inline: var(--home-gutter); }
+  .collection-home .type-drop-stage {
+    --tile-size: clamp(144px, min(8.6vw, 16svh), 242px);
+  }
+}
+@media (min-width: 1600px) and (prefers-reduced-motion: no-preference) {
+  .collection-home .reel-viewport {
+    --intro-top: clamp(100px, 9svh, 165px);
+    --title-top: calc(var(--intro-top) + 26px);
+    --stage-top: calc(var(--title-top) + var(--home-title-size) * 1.05 + 16px);
+    --stage-bottom: clamp(80px, 8svh, 160px);
+  }
+  .collection-home .reel-intro {
+    inset-inline: var(--home-gutter);
+    top: var(--intro-top);
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+  .collection-home .reel-intro p {
+    text-align: left;
+    margin-top: .4em;
+  }
+  .collection-home .reel-overlay-title {
+    left: var(--home-gutter);
+    top: var(--title-top);
+    font-size: var(--home-title-size);
+  }
+  .collection-home .reel-title-spacer { height: calc(var(--home-title-size) * 1.05); }
+  .collection-home .reel-stage {
+    inset: var(--stage-top) var(--home-gutter) var(--stage-bottom);
+    perspective: clamp(1450px, 95vw, 2700px);
+  }
+  .collection-home .reel-card {
+    left: 43%;
+    width: min(47%, 84svh);
+    max-width: 1520px;
+  }
+  .collection-home .reel-info-window {
+    right: calc(var(--home-gutter) + 3vw);
+    top: calc((100% + var(--stage-top) - var(--stage-bottom)) / 2);
+    width: min(23%, 420px);
+    height: 0;
+  }
+  .collection-home .reel-info {
+    top: 0;
+    translate: 0 -50%;
+  }
+  .collection-home .reel-info h2 { font-size: clamp(38px, 2.1vw, 54px); }
+  .collection-home .reel-info p { max-width: 30ch; }
+  .collection-home .reel-info p,
+  .collection-home .reel-intro p { font-size: clamp(14px, .78vw, 19px); }
+  .collection-home .reel-info > a,
+  .collection-home .reel-card-foot { font-size: clamp(12px, .68vw, 16px); }
+  .collection-home .reel-card-foot { height: clamp(35px, 2.2vw, 52px); }
+  .collection-home .reel-bottom { inset-inline: var(--home-gutter); }
+  .collection-home .reel-blend-count {
+    left: var(--home-gutter);
+    bottom: clamp(110px, 16svh, 300px);
+  }
+}
+
+/* Let the last print linger as the first letters enter beneath it. */
+@media (prefers-reduced-motion: no-preference) {
+  .reel-card:last-child {
+    translate: 0 var(--exit-offset, 0px);
+    scale: var(--exit-scale, 1);
+  }
+}
+
+
+.collection-home :is(.wordmark, footer > a)::after {
+  content: '';
+  display: inline-block;
+  width: .16em;
+  height: .16em;
+  margin-left: .10em;
+  border-radius: 50%;
+  background: #ef662e;
+}
+
+@keyframes wordmark-dot-hop {
+  0%, 100% { transform: none; }
+  12% { transform: scale(1.16, .78); }
+  43% { transform: translate(.12em, -.27em); animation-timing-function: ease-in; }
+  71% { transform: translateX(.05em) scale(1.18, .82); }
+  84% { transform: translate(.02em, -.05em); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .collection-home :is(.wordmark, footer > a):focus-visible::after {
+    transform-origin: center bottom;
+    animation: wordmark-dot-hop 480ms ease-out;
+  }
+  @media (hover: hover) {
+    .collection-home :is(.wordmark, footer > a):hover::after {
+      transform-origin: center bottom;
+      animation: wordmark-dot-hop 480ms ease-out;
+    }
+  }
+}

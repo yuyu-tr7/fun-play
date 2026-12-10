@@ -113,7 +113,19 @@ function CollectionReel({navigate}:{navigate:(e:React.MouseEvent<HTMLAnchorEleme
    if(!hoverMoving&&Math.abs(target-value)<.0001&&Math.abs(velocity)<.001){value=target;velocity=0;frame=0}else frame=requestAnimationFrame(tick);
    paint(Math.max(0,Math.min(collections.length-1,value)));
   };
-  const update=()=>{if(!root.current)return;const r=root.current.getBoundingClientRect();target=Math.max(0,Math.min(collections.length-1,-r.top/Math.max(1,r.height-window.innerHeight)*(collections.length-1)));if(reduced.matches){value=target;paint(target);return}if(!frame){last=performance.now();frame=requestAnimationFrame(tick)}};
+  const update=()=>{
+   if (!root.current) return;
+   const r = root.current.getBoundingClientRect();
+   const vh = window.innerHeight;
+   const exit = Math.max(0, Math.min(1, (vh - r.bottom) / vh));
+   const ease = exit * exit * (3 - 2 * exit);
+   const lastCard = cards[cards.length - 1];
+   lastCard.style.setProperty('--exit-offset', `${ease * vh * .19}px`);
+   lastCard.style.setProperty('--exit-scale', String(1 - ease * .09));
+   target = Math.max(0,Math.min(collections.length-1,-r.top/Math.max(1,r.height-vh)*(collections.length-1)));
+   if(reduced.matches){value=target;paint(target);return}
+   if(!frame){last=performance.now();frame=requestAnimationFrame(tick)}
+  };
   const wake=()=>{if(!frame){last=performance.now();frame=requestAnimationFrame(tick)}};
   const cleanups=cards.map((card,i)=>{
    const move=(event:PointerEvent)=>{if(reduced.matches||event.pointerType!=='mouse')return;const r=card.getBoundingClientRect();hover[i].tx=Math.max(-1,Math.min(1,(event.clientX-r.left)/r.width*2-1));hover[i].ty=Math.max(-1,Math.min(1,(event.clientY-r.top)/r.height*2-1));hover[i].tz=1;wake()};
