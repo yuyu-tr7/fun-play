@@ -214,60 +214,78 @@
     --tile-size: clamp(144px, min(8.6vw, 16svh), 242px);
   }
 }
-@media (min-width: 1600px) and (prefers-reduced-motion: no-preference) {
-  .collection-home .reel-viewport {
-    --intro-top: clamp(100px, 9svh, 165px);
-    --title-top: calc(var(--intro-top) + 26px);
-    --stage-top: calc(var(--title-top) + var(--home-title-size) * 1.05 + 16px);
-    --stage-bottom: clamp(80px, 8svh, 160px);
+.reel-directory { display: none; }
+@media (min-width: 1200px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .collection-home {
+    --home-gutter: 4vw;
+    --home-title-size: min(3.85vw, 6.7svh);
+    --rail-size: clamp(14px, 1.05vw, 26px);
   }
+  .collection-home .masthead, .collection-home .reel-bottom { inset-inline: var(--home-gutter); }
+  .collection-home .reel-scroll { height: 440svh; }
   .collection-home .reel-intro {
-    inset-inline: var(--home-gutter);
-    top: var(--intro-top);
+    inset: max(92px, 10svh) var(--home-gutter) auto;
     grid-template-columns: 1fr;
     justify-items: start;
+    gap: 12px;
+    pointer-events: none;
   }
   .collection-home .reel-intro p {
     text-align: left;
-    margin-top: .4em;
+    font-size: .87em;
+    line-height: 1.45;
   }
+  .collection-home .reel-intro, .reel-directory { font-size: var(--rail-size); }
+  .collection-home .reel-intro > .eyebrow,
+  .collection-home .reel-info .eyebrow { font-size: clamp(10px, .67vw, 16px); }
   .collection-home .reel-overlay-title {
     left: var(--home-gutter);
-    top: var(--title-top);
+    top: calc(max(92px, 10svh) + 28px);
     font-size: var(--home-title-size);
+    line-height: .96;
   }
-  .collection-home .reel-title-spacer { height: calc(var(--home-title-size) * 1.05); }
+  .reel-title-trigger > span, .reel-title-stickers > span { display: block; }
+  @media (max-height: 820px) { .collection-home .reel-intro p { display: none; } }
+  .collection-home .reel-title-spacer { height: calc(var(--home-title-size) * 1.96); }
   .collection-home .reel-stage {
-    inset: var(--stage-top) var(--home-gutter) var(--stage-bottom);
-    perspective: clamp(1450px, 95vw, 2700px);
+    inset: 14% 0 4%;
+    perspective: 110vw;
   }
-  .collection-home .reel-card {
-    left: 43%;
-    width: min(47%, 84svh);
-    max-width: 1520px;
-  }
-  .collection-home .reel-info-window {
-    right: calc(var(--home-gutter) + 3vw);
-    top: calc((100% + var(--stage-top) - var(--stage-bottom)) / 2);
-    width: min(23%, 420px);
-    height: 0;
-  }
-  .collection-home .reel-info {
-    top: 0;
+  .collection-home .reel-card { left: 49%; width: min(44vw, 78svh); max-width: none; }
+  .collection-home .reel-card-foot { height: 2.2em; font-size: clamp(12px,.8vw,20px); }
+  .reel-directory {
+    display: grid;
+    position: absolute;
+    z-index: 18;
+    top: 55%;
+    left: var(--home-gutter);
     translate: 0 -50%;
   }
-  .collection-home .reel-info h2 { font-size: clamp(38px, 2.1vw, 54px); }
-  .collection-home .reel-info p { max-width: 30ch; }
-  .collection-home .reel-info p,
-  .collection-home .reel-intro p { font-size: clamp(14px, .78vw, 19px); }
-  .collection-home .reel-info > a,
-  .collection-home .reel-card-foot { font-size: clamp(12px, .68vw, 16px); }
-  .collection-home .reel-card-foot { height: clamp(35px, 2.2vw, 52px); }
-  .collection-home .reel-bottom { inset-inline: var(--home-gutter); }
-  .collection-home .reel-blend-count {
-    left: var(--home-gutter);
-    bottom: clamp(110px, 16svh, 300px);
+  .reel-directory button {
+    display: flex;
+    align-items: center;
+    gap: 1.2em;
+    padding: 0;
+    height: clamp(34px, 4.2svh, 66px);
+    border: none;
+    background: transparent;
+    font: inherit;
+    letter-spacing: -.025em;
+    color: #777;
+    cursor: pointer;
+    transition: color .2s;
   }
+  .reel-directory span { font-size: .72em; font-variant-numeric: tabular-nums; width: 1.4em; }
+  .reel-directory button:is(:hover,:focus-visible,[aria-current]) { color: #111; }
+  .reel-directory button[aria-current] span { color: #f56623; }
+  .collection-home .reel-info-window { top: 55%; right: var(--home-gutter); width: 20%; height: 0; }
+  .collection-home .reel-info { top: 0; translate: 0 -50%; text-align: left; }
+  .collection-home .reel-info h2 { font-size: 2.6vw; line-height: 1.03; text-wrap: balance; }
+  .collection-home .reel-dash { display: none; }
+  .collection-home .reel-info p { margin: 1em 0 1.6em; font-size: var(--rail-size); max-width: 28ch; color: #666; }
+  .collection-home .reel-info > a { font-size: clamp(13px,.95vw,24px); }
+  .collection-home .reel-blend-count { left: var(--home-gutter); bottom: 13svh; }
+  .collection-home .reel-blend-count strong { font-size: min(6vw,10svh); }
 }
 
 /* Let the last print linger as the first letters enter beneath it. */

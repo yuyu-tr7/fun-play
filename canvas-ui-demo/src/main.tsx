@@ -74,6 +74,12 @@ function BendingCover({src,alt,ratio=16/9,trimTop=0}:{src:string;alt:string;rati
 function CollectionReel({navigate}:{navigate:(e:React.MouseEvent<HTMLAnchorElement>,to:string)=>void}) {
  const root=useRef<HTMLElement>(null);
  const progress=0;
+ const selectProject=(index:number)=>{
+  const reel=root.current;
+  if(!reel)return;
+  const travel=reel.offsetHeight-window.innerHeight;
+  window.scrollTo({top:reel.offsetTop+travel*index/(collections.length-1),behavior:'smooth'});
+ };
  const [active,setActive]=useState(0);
  useEffect(()=>{
   const cards=Array.from(root.current!.querySelectorAll<HTMLElement>('.reel-card'));
@@ -82,7 +88,10 @@ function CollectionReel({navigate}:{navigate:(e:React.MouseEvent<HTMLAnchorEleme
   const bar=root.current!.querySelector<HTMLElement>('.reel-progress i');
   const hover=cards.map(()=>({x:0,y:0,z:0,tx:0,ty:0,tz:0}));
   let currentIndex=0;
+  const desktop=matchMedia('(min-width: 1200px) and (min-height: 720px)');
   const paint=(p:number)=>{
+   const pitch=desktop.matches?110:118;
+   const shift=desktop.matches?-19:-32;
    cards.forEach((card,i)=>{const o=i-p;const h=hover[i];
     const drift=Math.max(-1.8,Math.min(1.8,velocity*.65));
     const bend=Math.min(1,Math.abs(o)) * 4;
@@ -92,7 +101,7 @@ function CollectionReel({navigate}:{navigate:(e:React.MouseEvent<HTMLAnchorEleme
      const strength=reduced.matches?0:Math.min(1,Math.abs(o)*.7+Math.abs(velocity)*.14)*54;
      bendRows[i].forEach((row,j)=>{const height=Number(row.dataset.bendHeight);const t=(j+.5)/40;const y=t*height;const x=4*strength*t*(1-t);const slope=4*strength*(1-2*t)/height;row.setAttribute('transform',`matrix(1 0 ${slope} 1 ${x-slope*y} 0)`)});
     }
-    card.style.transform=`translate(-50%, -50%) translateX(${Math.sin(o*.9)*-32}%) translateY(${o*118}%) translateZ(${28-Math.pow(Math.abs(o),1.4)*285+h.z*42}px) rotateX(${o*7+drift-h.y*3}deg) rotateY(${-5+o*24+h.x*3}deg) rotateZ(${-1+o*8-drift*.45}deg)`;card.style.opacity=String(Math.max(.28,1-Math.abs(o)*.23));card.style.zIndex=String(10-Math.round(Math.abs(o)*3))});
+    card.style.transform=`translate(-50%, -50%) translateX(${Math.sin(o*.9)*shift}%) translateY(${o*pitch}%) translateZ(${28-Math.pow(Math.abs(o),1.4)*285+h.z*42}px) rotateX(${o*7+drift-h.y*3}deg) rotateY(${-5+o*24+h.x*3}deg) rotateZ(${-1+o*8-drift*.45}deg)`;card.style.opacity=String(Math.max(.28,1-Math.abs(o)*.23));card.style.zIndex=String(10-Math.round(Math.abs(o)*3))});
    labels.forEach((label,i)=>{
     const distance=i-p;
     label.style.transform=`translateY(${distance*32}px)`;
@@ -139,6 +148,13 @@ function CollectionReel({navigate}:{navigate:(e:React.MouseEvent<HTMLAnchorEleme
  return <section className="reel-scroll" ref={root} aria-label="Scroll through collections"><div className="reel-viewport">
  <div className="reel-intro"><span className="eyebrow">SELECTED EXPERIMENTS</span><div className="reel-title-spacer" aria-hidden="true"/><p>Type, texture & motion.<br/>Made to be played with.</p></div>
  <ReelTitle/>
+ <nav className="reel-directory" aria-label="Selected work">
+  {collections.map((project,index)=>
+   <button key={project.slug} type="button" aria-current={active===index?'true':undefined} onClick={()=>selectProject(index)}>
+    <span>{project.number}</span>{project.title}
+   </button>
+  )}
+ </nav>
  <div className="reel-stage">{collections.map((c,i)=>{const offset=i-progress;return <a key={c.slug} className={`reel-card reel-${c.slug}`} href={collectionHref(c.slug)} onClick={e=>navigate(e,collectionHref(c.slug))} aria-label={`Explore ${c.title}`} style={{transform:`translate(-50%, -50%) translateX(${Math.sin(offset*.9)*-32}%) translateY(${offset*118}%) translateZ(${28-Math.pow(Math.abs(offset),1.4)*285}px) rotateX(${offset*7}deg) rotateY(${-5+offset*24}deg) rotateZ(${-1+offset*8}deg)`,opacity:Math.max(.28,1-Math.abs(offset)*.23),zIndex:10-Math.round(Math.abs(offset)*3)}} onFocus={()=>root.current&&window.scrollTo({top:root.current.offsetTop+i*(root.current.offsetHeight-window.innerHeight)/(collections.length-1),behavior:'smooth'})}><div className="reel-cover" style={{viewTransitionName:`art-${c.slug}`}}>{c.slug==='floating-type'?<BendingCover src="/images/collection-01-cover.png" alt="Framia creative workflow canvas"/>:c.slug==='asciify'?<BendingCover src="/images/collection-02-cover.png" alt="Framia MCP — For any AI" ratio={3020/1593} trimTop={1600*11/3020}/>:c.slug==='framia'?<BendingCover src="/images/asciify-cover.png" alt="Advanced Layouts — graphic design composition"/>:c.slug==='particle-object'?<BendingCover src="/images/mark-website.png" alt="Mark — Keep what inspires you" ratio={1440/900}/>:<Preview slug={c.slug}/>}</div><div className="reel-card-foot"><span>{c.number} — {c.title}</span><span>Open ↗</span></div></a>})}</div>
  <div className="reel-info-window">{collections.map((c,i)=>{const offset=i-progress;return <div className="reel-info" key={c.slug} style={{transform:`translateY(${offset*32}px)`,visibility:i===active?'visible':'hidden',pointerEvents:i===active?'auto':'none'}} aria-hidden={i!==active}><span className="eyebrow">{c.category}</span><h2>{c.title}</h2><span className="reel-dash">—</span><p>{c.note}</p><a tabIndex={i===active?0:-1} href={collectionHref(c.slug)} onClick={e=>navigate(e,collectionHref(c.slug))} aria-label="View experiment"><span className="play-link-type" aria-hidden="true">{Array.from('View experiment').map((letter,j)=><span className="play-letter" key={j} style={{transitionDelay:`${j*12}ms`}}><span>{letter===' '?'\u00a0':letter}</span><span>{letter===' '?'\u00a0':letter}</span></span>)}</span><span className="play-link-arrow" aria-hidden="true">↗</span></a></div>})}</div>
  <div className="reel-blend-count" aria-label={`Collection ${active+1} of ${collections.length}`}><strong>{String(active+1).padStart(2,'0')}</strong><span>/ {String(collections.length).padStart(2,'0')}</span></div>
