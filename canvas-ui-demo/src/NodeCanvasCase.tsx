@@ -1,5 +1,5 @@
-import { ProjectHeading } from './Portfolio';
-import {useEffect,useState, type ReactNode} from 'react';
+import { ChapterIntro, ProjectHeading } from './Portfolio';
+import {useEffect,useState} from 'react';
 import './node-canvas-case.css';
 
 const chapters=[['beginning','The starting point'],['canvas','A shared canvas'],['nodes','Connected steps'],['asset-library','Asset library'],['canvas-community','Canvas community'],['workspace','The workspace'],['project-overview','Project overview'],['design-system','Design system']];
@@ -9,16 +9,6 @@ const featureStudies = [
  { image: 'timeline', title: 'Editing on the timeline', caption: 'Arrange video and music on a timeline, preview them together and choose a landscape, portrait or square format for the edit.', alt: 'Video editing concept with music, a clip strip and landscape, portrait and square formats' },
  { image: 'agent', title: 'Agent workflow preview', caption: 'Describe what you want to make. The agent proposes a workflow you can review on the canvas before continuing.', alt: 'Agent workflow prompt with a planning panel and workflow preview' },
 ];
-function ChapterIntro({number, label, title, children}: {number: string; label: string; title: string; children: ReactNode}) {
- return <header className="node-chapter-intro">
-  <div>
-   <span className="node-kicker">{number} / {label}</span>
-   <h2>{title}</h2>
-  </div>
-  <div className="node-chapter-copy">{children}</div>
- </header>;
-}
-
 export function NodeCanvasCase(){
  useEffect(()=>{
   const id = window.location.hash.slice(1);

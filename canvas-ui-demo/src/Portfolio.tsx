@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import type { MouseEvent } from 'react';
+import type { MouseEvent, ReactNode } from 'react';
 import './portfolio.css';
 
 type Navigate = (event: MouseEvent<HTMLAnchorElement>, path: string) => void;
@@ -31,11 +31,21 @@ const projects = [
   },
   {
     slug: 'opus-clip', title: 'OpusClip', number: '05', chapter: 'Editing and iteration',
-    summary: 'An editor that keeps the transcript and timeline in view while you work on a short clip.',
+    summary: 'How do you turn a long interview into a vertical clip that makes sense on its own?',
     note: 'See the transcript, captions and timeline in the video editor.',
-    previews: ['opus-monitor.png', 'opus-editor.png'],
+    previews: [],
   },
 ] as const;
+
+export function ChapterIntro({number, label, title, children}: {number: string; label: string; title: string; children: ReactNode}) {
+ return <header className="node-chapter-intro">
+  <div>
+   <span className="node-kicker">{number} / {label}</span>
+   <h2>{title}</h2>
+  </div>
+  <div className="node-chapter-copy">{children}</div>
+ </header>;
+}
 
 export function ProjectHeading({slug}: {slug: typeof projects[number]['slug']}) {
   const title = useRef<HTMLElement>(null);
@@ -46,7 +56,7 @@ export function ProjectHeading({slug}: {slug: typeof projects[number]['slug']}) 
     if (!article || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const illustrations = article.querySelectorAll<HTMLElement>(
-      '.node-case-hero > .node-original-link, [data-case-chapter] > figure:first-of-type, .mcp-capture, #mark-website > .mark-full-image, .mark-screen-grid, .opus-capture',
+      '.node-case-hero > .node-original-link, [data-case-chapter] > figure:first-of-type, .mcp-capture, #mark-website > .mark-full-image, .mark-screen-grid',
     );
     const running = new Set<Animation>();
     const observer = new IntersectionObserver(entries => {

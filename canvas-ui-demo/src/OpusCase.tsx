@@ -1,18 +1,82 @@
-import { ProjectHeading } from './Portfolio';
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { ChapterIntro, ProjectHeading } from './Portfolio';
 import './opus-case.css';
-const OpusEditor=lazy(()=>import('./OpusEditor'));
-const chapters=[{id:'overview',label:'Overview',image:'opus-monitor.png'},{id:'workspace',label:'Editing workspace',image:'opus-editor.png'},{id:'motion',label:'Editor in motion',image:'opus-editor.png'}];
-export function OpusCase(){
- const [active,setActive]=useState('overview');
- useEffect(()=>{const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting)setActive(entry.target.id.replace('opus-',''))},{rootMargin:'-10% 0px -50% 0px'});document.querySelectorAll('[data-opus-section]').forEach(el=>observer.observe(el));return()=>observer.disconnect()},[]);
- return <article className="project-detail opus-case"><ProjectHeading slug="opus-clip"/><div className="project-layout">
- <aside className="project-facts"><div className="fact-about"><span>About</span><p>A video editing workspace that brings the transcript, clip preview and timeline into one view. Refine the words, captions and visual sequence while keeping the clip in sight.</p></div><dl><div><dt>Collection</dt><dd>Video editing</dd></div><div><dt>Product</dt><dd>OpusClip</dd></div><div><dt>Focus</dt><dd>Transcript & timeline</dd></div></dl><a className="try-link" href="https://www.opus.pro/" target="_blank" rel="noreferrer">Visit OpusClip ↗</a><p className="fact-foot">Workspace views and an animated editor demonstration.</p></aside>
- <div className="project-media">
- <section id="opus-overview" data-opus-section className="project-panel"><div className="panel-caption"><span>01 / OVERVIEW</span><span>OPUSCLIP</span></div><a className="opus-capture" href="/images/opus-monitor.png" target="_blank" rel="noreferrer"><img src="/images/opus-monitor.png" width="1514" height="830" alt="OpusClip editing workspace on a desktop monitor"/></a><div className="opus-copy"><h2>The editing workspace</h2><p>The transcript and vertical preview stay visible above the timeline.</p></div></section>
- <section id="opus-workspace" data-opus-section className="project-panel"><div className="panel-caption"><span>02 / EDITING WORKSPACE</span><span>TRANSCRIPT · PREVIEW · TIMELINE</span></div><a className="opus-capture" href="/images/opus-editor.png" target="_blank" rel="noreferrer"><img loading="lazy" src="/images/opus-editor.png" width="2884" height="1778" alt="OpusClip editor with transcript text, a captioned podcast clip and timeline tracks"/></a><div className="opus-copy"><h2>Transcript, captions and tracks</h2><p>The transcript sits beside the vertical preview. Below, tracks for text, transitions and B-roll show how each element fits into the edit.</p></div></section>
- <section id="opus-motion" data-opus-section className="project-panel"><div className="panel-caption"><span>03 / EDITOR IN MOTION</span><span>ANIMATED DEMONSTRATION</span></div><Suspense fallback={<div className="opus-editor-preview" role="status" aria-label="Loading editor demonstration"/>}><OpusEditor/></Suspense></section>
- <div className="project-next"><span>EXPLORE THE PRODUCT</span><a href="https://www.opus.pro/" target="_blank" rel="noreferrer"><h2>Visit OpusClip <span>↗</span></h2></a><a className="back-index" href="/">Back to all collections</a></div></div>
- <nav className="project-index" aria-label="OpusClip sections">{chapters.map((c,i)=><a key={c.id} href={`#opus-${c.id}`} aria-label={c.label} aria-current={active===c.id?'location':undefined}><span className="index-rule"/><span className="index-tooltip">{c.label}</span><span className="index-tile"><img src={`/images/${c.image}`} alt=""/></span><span className="index-name">0{i+1}</span></a>)}</nav>
- </div></article>
+
+const OpusEditor = lazy(() => import('./OpusEditor'));
+const chapters = [
+  { id: 'opus-workspace', label: 'The transcript', title: 'Find the opening line' },
+  { id: 'opus-motion', label: 'The timeline', title: 'Time the cut to the voice' },
+];
+
+export function OpusCase() {
+  const root = useRef<HTMLElement>(null);
+  const [active, setActive] = useState(chapters[0].id);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      }
+    }, { rootMargin: '-15% 0px -55% 0px' });
+    root.current!.querySelectorAll('[data-case-chapter]').forEach(section => observer.observe(section));
+    const target = document.getElementById(location.hash.slice(1));
+    if (target && root.current?.contains(target)) target.scrollIntoView();
+    return () => observer.disconnect();
+  }, []);
+
+  return <article ref={root} className="project-detail node-case opus-case" id="top">
+    <ProjectHeading slug="opus-clip"/>
+    <div className="project-layout">
+      <aside className="project-facts">
+        <div className="fact-about">
+          <span>About</span>
+          <p>A good moment in a podcast can depend on a question asked minutes earlier. The editor helps you decide where to start the clip and how much context to keep.</p>
+        </div>
+        <dl>
+          <div><dt>Collection</dt><dd>Product design</dd></div>
+          <div><dt>Focus</dt><dd>Video editing</dd></div>
+          <div><dt>Product</dt><dd>OpusClip</dd></div>
+        </dl>
+        <a className="try-link" href="#opus-workspace">Explore the process ↘</a>
+      </aside>
+      <div className="project-media node-case-body">
+        <figure id="opus-overview" className="node-case-hero project-panel">
+          <a className="node-original-link" href="/images/opus-monitor.png" target="_blank" rel="noreferrer">
+            <img src="/images/opus-monitor.png" width="1514" height="830" alt="OpusClip editing workspace on a desktop monitor"/>
+          </a>
+          <figcaption className="node-hero-caption"><span>OpusClip editor</span><span>Transcript, vertical preview and timeline</span></figcaption>
+        </figure>
+        {chapters.map(({id, label, title}, index) => <section key={id} id={id} data-case-chapter className="project-panel">
+          <ChapterIntro number={String(index + 1).padStart(2, '0')} label={label} title={title}>
+            {id === 'opus-workspace'
+              ? <p>In this interview, the guest opens with “I think that’s a tough question.” Read back a few lines and the question comes into focus. How do you make an ordinary moment interesting on camera? Keeping that question gives the answer a beginning.</p>
+              : <p>With the exchange in place, play it back. A cutaway can show what the speaker means, but a second too early and you miss their reaction. The timeline lets you move the cutaway while watching the vertical frame.</p>}
+          </ChapterIntro>
+          {id === 'opus-workspace' ? <figure>
+            <a className="node-original-link" href="/images/opus-editor.png" target="_blank" rel="noreferrer">
+              <img src="/images/opus-editor.png" width="2884" height="1778" alt="Interview transcript beside a split-screen portrait preview with captions"/>
+            </a>
+            <figcaption>Both speakers share the 9:16 frame, with captions between them.</figcaption>
+          </figure> : <figure>
+            <Suspense fallback={<div className="opus-editor-preview" role="status" aria-label="Loading editor demonstration"/>}>
+              <OpusEditor/>
+            </Suspense>
+            <figcaption>Editor demo · Adding B-roll above the original footage.</figcaption>
+          </figure>}
+        </section>)}
+        <div className="node-case-end">
+          <a href="https://www.opus.pro/" target="_blank" rel="noreferrer">Visit OpusClip ↗</a>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+      <nav className="project-index" aria-label="Project chapters">
+        {chapters.map(({id, label}, index) => <a key={id} href={'#' + id} aria-label={label} aria-current={active === id ? 'location' : undefined}>
+          <span className="index-rule" aria-hidden="true"/>
+          <span className="index-tooltip">{label}</span>
+          <span className="index-tile">{id === 'opus-motion' ? <span aria-hidden="true">▷</span> : <img src="/images/opus-editor.png" alt=""/>}</span>
+          <span className="index-name">0{index + 1}</span>
+        </a>)}
+      </nav>
+    </div>
+  </article>;
 }

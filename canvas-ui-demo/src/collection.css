@@ -131,11 +131,11 @@
 .project-next>a:hover h2>span{color:#e64b0f}
 
 /* Homepage action accents match the next-collection arrow. */
-.collection-home .reel-info>a{color:#f56623;border-color:#f56623}
-.collection-home .reel-info>a:hover,.collection-home .reel-info>a:focus-visible{color:#e64b0f;border-color:#e64b0f}
-.collection-home .reel-card-foot>span:last-child{color:#f56623}
-.collection-home .reel-progress i,.collection-home .collection-nav i{background:#f56623}
-.collection-home .reel-card:focus-visible{outline-color:#f56623}
+.collection-home .reel-info>a{color:#ef662e;border-color:currentColor}
+.collection-home .reel-info>a:hover,.collection-home .reel-info>a:focus-visible{color:#ce4b16}
+.collection-home .reel-card-foot>span:last-child{color:#222}
+.collection-home .reel-progress i{background:#343432}
+.collection-home .reel-card:focus-visible{outline-color:#222}
 
 /* Both vertical edges bow gently to the right. */
 .collection-home .reel-card{border-radius:0;overflow:hidden;clip-path:inset(0)}
@@ -165,7 +165,7 @@
 @media(prefers-reduced-motion:reduce){.collection-home .reel-intro h1{color:#111;mix-blend-mode:normal}}
 
 .collection-home .reel-title-spacer{height:clamp(44px,6.72vw,101px)}
-.collection-home .reel-overlay-title{position:absolute;left:4vw;top:123px;margin:0;z-index:40;font-family:'Neue Montreal',Helvetica,Arial,sans-serif;font-size:clamp(42px,6.4vw,96px);font-weight:400;line-height:1.05;letter-spacing:-.055em;color:white;mix-blend-mode:difference;pointer-events:none}
+.collection-home .reel-overlay-title{position:absolute;left:4vw;top:123px;margin:0;z-index:40;font-family:Coconat,Georgia,serif;font-size:clamp(42px,6.4vw,96px);font-weight:400;line-height:1.05;letter-spacing:-.015em;color:white;mix-blend-mode:difference;pointer-events:none}
 @media(max-width:700px){.collection-home .reel-overlay-title{left:22px;top:119px;font-size:clamp(30px,7.2vw,48px)}.collection-home .reel-title-spacer{height:51px}}
 @media(prefers-reduced-motion:reduce){.collection-home .reel-overlay-title{position:relative;left:auto;top:auto;color:#111;mix-blend-mode:normal;margin-bottom:35px}.collection-home .reel-title-spacer{display:none}}
 
@@ -206,7 +206,6 @@
 @media (min-width: 1600px) {
   .collection-home {
     --home-gutter: clamp(64px, 4vw, 144px);
-    --home-title-size: clamp(96px, min(5.8vw, 10svh), 148px);
   }
   .collection-home .masthead { inset-inline: var(--home-gutter); }
   .collection-home > footer { margin-inline: var(--home-gutter); }
@@ -215,77 +214,95 @@
   }
 }
 .reel-directory { display: none; }
-@media (min-width: 1200px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 980px) and (min-height: 670px) and (prefers-reduced-motion: no-preference) {
   .collection-home {
     --home-gutter: 4vw;
-    --home-title-size: min(3.85vw, 6.7svh);
-    --rail-size: clamp(14px, 1.05vw, 26px);
+    --home-title-size: min(5.55vw, 10svh);
+    --rail-size: clamp(14px, 1.1vw, 24px);
+    --row-height: clamp(28px, 3.6svh, 32px);
+    --rail-width: clamp(180px, 15vw, 230px);
+    --rail-top: calc(55% - 2.5 * var(--row-height));
   }
   .collection-home .masthead, .collection-home .reel-bottom { inset-inline: var(--home-gutter); }
   .collection-home .reel-scroll { height: 440svh; }
   .collection-home .reel-intro {
-    inset: max(92px, 10svh) var(--home-gutter) auto;
-    grid-template-columns: 1fr;
-    justify-items: start;
-    gap: 12px;
+    inset: auto auto calc(100% - var(--rail-top) + 6px) var(--home-gutter);
+    width: var(--rail-width);
     pointer-events: none;
   }
-  .collection-home .reel-intro p {
-    text-align: left;
-    font-size: .87em;
-    line-height: 1.45;
+  .collection-home .reel-intro > .eyebrow { font-size: 10px; letter-spacing: .1em; color: #737370; }
+  .collection-home .reel-info .eyebrow {
+    font-size: clamp(10px, .72vw, 16px);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: #696966;
   }
-  .collection-home .reel-intro, .reel-directory { font-size: var(--rail-size); }
-  .collection-home .reel-intro > .eyebrow,
-  .collection-home .reel-info .eyebrow { font-size: clamp(10px, .67vw, 16px); }
   .collection-home .reel-overlay-title {
-    left: var(--home-gutter);
-    top: calc(max(92px, 10svh) + 28px);
-    font-size: var(--home-title-size);
-    line-height: .96;
+    left: calc(var(--home-gutter) - .05em);
+    top: max(96px, 13svh);
+    font-size: calc(var(--home-title-size) * .94);
+    line-height: 1.1;
+    white-space: nowrap;
   }
-  .reel-title-trigger > span, .reel-title-stickers > span { display: block; }
-  @media (max-height: 820px) { .collection-home .reel-intro p { display: none; } }
-  .collection-home .reel-title-spacer { height: calc(var(--home-title-size) * 1.96); }
+  .collection-home :is(.reel-title-trigger, .reel-title-stickers) > span + span .reel-title-word {
+    margin-left: .08em;
+  }
+  .collection-home .reel-title-spacer { display: none; }
   .collection-home .reel-stage {
-    inset: 14% 0 4%;
+    inset: 15% 0 4%;
     perspective: 110vw;
   }
-  .collection-home .reel-card { left: 49%; width: min(44vw, 78svh); max-width: none; }
-  .collection-home .reel-card-foot { height: 2.2em; font-size: clamp(12px,.8vw,20px); }
+  .collection-home .reel-card { left: 49%; width: min(45vw, 76svh); max-width: none; }
+
   .reel-directory {
     display: grid;
     position: absolute;
     z-index: 18;
-    top: 55%;
+    top: var(--rail-top);
     left: var(--home-gutter);
-    translate: 0 -50%;
+    width: var(--rail-width);
+    font-size: clamp(13px, .9vw, 15px);
   }
   .reel-directory button {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1.85em max-content 1fr;
     align-items: center;
-    gap: 1.2em;
+    text-align: left;
     padding: 0;
-    height: clamp(34px, 4.2svh, 66px);
+    height: var(--row-height);
     border: none;
     background: transparent;
     font: inherit;
-    letter-spacing: -.025em;
-    color: #777;
+    letter-spacing: -.01em;
+    color: #737370;
     cursor: pointer;
     transition: color .2s;
   }
-  .reel-directory span { font-size: .72em; font-variant-numeric: tabular-nums; width: 1.4em; }
-  .reel-directory button:is(:hover,:focus-visible,[aria-current]) { color: #111; }
-  .reel-directory button[aria-current] span { color: #f56623; }
+  .reel-directory span {
+    font: 10px ui-monospace, monospace;
+    color: #868683;
+  }
+  .reel-directory button::after {
+    content: '';
+    margin-left: .8em;
+    width: 1.4em;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .18s ease;
+  }
+  .reel-directory button[aria-current]::after { transform: scaleX(1); }
+  .reel-directory button:is(:hover,:focus-visible) { color: #393936; }
+  .reel-directory button[aria-current], .reel-directory button[aria-current] span { color: #111; }
   .collection-home .reel-info-window { top: 55%; right: var(--home-gutter); width: 20%; height: 0; }
   .collection-home .reel-info { top: 0; translate: 0 -50%; text-align: left; }
-  .collection-home .reel-info h2 { font-size: 2.6vw; line-height: 1.03; text-wrap: balance; }
+  .collection-home .reel-info h2 { margin-top: .55em; font-size: 2.55vw; letter-spacing: -.02em; line-height: 1.1; text-wrap: balance; }
   .collection-home .reel-dash { display: none; }
-  .collection-home .reel-info p { margin: 1em 0 1.6em; font-size: var(--rail-size); max-width: 28ch; color: #666; }
+  .collection-home .reel-info-window .reel-info p { margin: 1.1em 0 1.8em; font-size: var(--rail-size); max-width: 28ch; color: #565654; line-height: 1.55; }
   .collection-home .reel-info > a { font-size: clamp(13px,.95vw,24px); }
-  .collection-home .reel-blend-count { left: var(--home-gutter); bottom: 13svh; }
-  .collection-home .reel-blend-count strong { font-size: min(6vw,10svh); }
+  .collection-home .reel-blend-count { left: var(--home-gutter); bottom: max(78px, 9svh); align-items: flex-start; gap: 12px; }
+  .collection-home .reel-blend-count strong { font-size: clamp(42px, min(4vw, 6.8svh), 72px); letter-spacing: -.075em; }
 }
 
 /* Let the last print linger as the first letters enter beneath it. */
@@ -325,5 +342,46 @@
       transform-origin: center bottom;
       animation: wordmark-dot-hop 480ms ease-out;
     }
+  }
+}
+
+/* Transformed previews should never move the document scroll anchor. */
+.collection-home .reel-viewport { overflow-anchor: none; }
+@media (prefers-reduced-motion: reduce) {
+  .collection-home .reel-card:has(.bending-cover) { height: auto; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .collection-home .reel-card-foot { display: none; }
+  .collection-home .reel-card:has(.bending-cover) { min-height: 0; max-height: none; }
+  .collection-home .reel-info-window { z-index: 16; }
+  .collection-home .reel-info p { line-height: 1.42; }
+  .collection-home .reel-bottom { align-items: center; }
+  .collection-home .reel-progress { background: #dededb; height: 1px; }
+  .collection-home .reel-bottom > span:first-child { color: #686866; font-size: 10px; }
+  .collection-home .reel-blend-count > span { font-size: 11px; margin-top: 2px; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .collection-home .reel-viewport { min-height: 540px; }
+  .collection-home .reel-intro { top: 84px; left: 22px; }
+  .collection-home .reel-intro .eyebrow { font-size: 10px; }
+  .collection-home .reel-overlay-title { top: 106px; left: 22px; font-size: min(9.5vw, 7.5svh); }
+  .collection-home .reel-stage { inset: 0; perspective: 1200px; }
+  .collection-home .reel-card { top: 43%; left: 50%; width: min(85vw, 57svh); }
+  .collection-home .reel-info-window { inset: 65% 22px auto; width: auto; height: auto; }
+  .collection-home .reel-info { text-align: left; inset: 0 0 auto; width: 100%; }
+  .collection-home .reel-info .eyebrow { font-size: 10px; }
+  .collection-home .reel-info h2 { font-size: clamp(25px,4svh,36px); margin: 8px 0; line-height: 1; }
+  .collection-home .reel-info p { max-width: 32ch; margin: 0 0 14px; font-size: 14px; color: #646462; }
+  .collection-home .reel-info > a { font-size: 14px; }
+  .collection-home .reel-dash { display: none; }
+  .collection-home .reel-blend-count { inset: 65% 22px auto auto; gap: 5px; align-items: baseline; }
+  .collection-home .reel-blend-count strong { font-size: 22px; letter-spacing: -.02em; }
+  .collection-home .reel-blend-count > span { font-size: 10px; }
+  .collection-home .reel-bottom { bottom: 18px; }
+  @media (max-height: 680px) {
+    .collection-home .reel-info-window,.collection-home .reel-blend-count { top: 64%; }
+    .collection-home .reel-info p { display: none; }
+    .collection-home .reel-card { width: 49svh; top: 45%; }
   }
 }
