@@ -8,27 +8,22 @@ const projects = [
   {
     slug: 'floating-type', title: 'Node canvas', number: '01', chapter: 'Creative workflows',
     summary: 'From separate image and video tools to a canvas where each result keeps a link to its source.',
-    note: 'Follow Framia from its first generation tools to the node canvas.',
   },
   {
     slug: 'asciify', title: 'Framia MCP Promo', number: '02', chapter: 'Creative workflows',
     summary: 'A product showcase and setup guide for Framia MCP.',
-    note: 'Explore what Framia MCP can do and how to connect it to your AI assistant.',
   },
   {
     slug: 'particle-object', title: 'Mark', number: '03', chapter: 'Reading and recall',
     summary: 'Scan a line from a printed book, add a note, and find both in the Mark app.',
-    note: 'Follow a passage from a printed book to a personal library.',
   },
   {
     slug: 'enter', title: 'Enter', number: '04', chapter: 'Editing and iteration',
     summary: 'A furniture catalogue built in conversation, with the live page and its code available in the same workspace.',
-    note: 'See how a catalogue changes from its first preview to the code behind it.',
   },
   {
     slug: 'opus-clip', title: 'OpusClip', number: '05', chapter: 'Editing and iteration',
     summary: 'How do you turn a long interview into a vertical clip that makes sense on its own?',
-    note: 'See the transcript, captions and timeline in the video editor.',
   },
 ] as const;
 
@@ -88,14 +83,15 @@ export function PortfolioTrail({slug, navigate}: {slug: string; navigate: Naviga
   if (index < 0) return null;
   const previous = projects[index - 1];
   const next = projects[index + 1];
-  return <nav className="portfolio-trail" aria-label="Continue through the portfolio">
-    {previous ?
-      <a href={'/collections/' + previous.slug} onClick={event => navigate(event, '/collections/' + previous.slug)}>
-        <span>← Previous project</span><strong>{previous.title}</strong>
-      </a> : <a href="/" onClick={event => navigate(event, '/')}><span>← Portfolio</span><strong>All projects</strong></a>}
-    {next ?
-      <a href={'/collections/' + next.slug} onClick={event => navigate(event, '/collections/' + next.slug)}>
-        <span>Next project →</span><strong>{next.title}</strong><p>{next.note}</p>
-      </a> : <a href="/" onClick={event => navigate(event, '/')}><span>Return to the portfolio →</span><strong>All projects</strong></a>}
+  function projectLink(project: typeof previous | undefined, direction: string) {
+    const path = project ? '/collections/' + project.slug : '/';
+    const label = project ? direction + ' project, ' + project.title : 'All projects';
+    return <a href={path} aria-label={label} onClick={event => navigate(event, path)}>
+      {project?.title ?? 'All projects'}
+    </a>;
+  }
+  return <nav className="portfolio-trail" aria-label="Project navigation">
+    {projectLink(previous, 'Previous')}
+    {projectLink(next, 'Next')}
   </nav>;
 }

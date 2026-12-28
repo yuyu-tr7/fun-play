@@ -37,7 +37,7 @@ export function OpusCase() {
           <div><dt>Focus</dt><dd>Video editing</dd></div>
           <div><dt>Product</dt><dd>OpusClip</dd></div>
         </dl>
-        <a className="try-link" href="#opus-workspace">Explore the process ↘</a>
+        <a className="try-link" href="https://www.opus.pro/" target="_blank" rel="noreferrer">Visit OpusClip</a>
       </aside>
       <div className="project-media node-case-body">
         <figure id="opus-overview" className="node-case-hero project-panel">
@@ -64,10 +64,6 @@ export function OpusCase() {
             <figcaption>Editor demo · Adding B-roll above the original footage.</figcaption>
           </figure>}
         </section>)}
-        <div className="node-case-end">
-          <a href="https://www.opus.pro/" target="_blank" rel="noreferrer">Visit OpusClip ↗</a>
-          <a href="#top">Back to top ↑</a>
-        </div>
       </div>
       <nav className="project-index" aria-label="Project chapters">
         {chapters.map(({id, label}, index) => <a key={id} href={'#' + id} aria-label={label} aria-current={active === id ? 'location' : undefined}>

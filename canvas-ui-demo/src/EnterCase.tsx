@@ -34,7 +34,6 @@ export function EnterCase() {
    <aside className="project-facts">
     <div className="fact-about"><span>About</span><p>Enter is a workspace for building websites and apps through conversation. This study follows a catalogue from its first visual references to the code behind the page.</p></div>
     <dl><div><dt>Collection</dt><dd>Product design</dd></div><div><dt>Focus</dt><dd>Vibe coding</dd></div><div><dt>Product</dt><dd>Enter</dd></div></dl>
-    <a className="try-link" href="#brief">Explore the workspace ↘</a>
    </aside>
    <div className="project-media node-case-body">
     {chapters.map((chapter, i) => <section key={chapter.id} id={chapter.id} data-case-chapter className="project-panel">
@@ -46,7 +45,6 @@ export function EnterCase() {
       {chapter.id === 'brief' && <figcaption>Product reference · <a href="https://convergeai.com/enter" target="_blank" rel="noreferrer">Enter by Converge.AI ↗</a></figcaption>}
      </figure>
     </section>)}
-    <div className="node-case-end"><span>Enter</span><a href="#top">Back to top ↑</a></div>
    </div>
    <nav className="project-index" aria-label="Project chapters">
     {chapters.map((chapter, i) => <a key={chapter.id} href={'#' + chapter.id} aria-label={chapter.label} aria-current={active === chapter.id ? 'location' : undefined}>

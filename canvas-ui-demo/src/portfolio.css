@@ -44,20 +44,29 @@
   .portfolio-project-title .portfolio-project-heading h1 { font-size: clamp(34px, 7.5vw, 56px); }
 }
 .portfolio-trail {
-  margin: clamp(45px, 7vw, 100px) 0 0;
-  margin-left: calc(225px + clamp(30px, 3.8vw, 64px));
-  border-top: 1px solid #d6d4ce;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(18px, 5vw, 80px);
-  padding: 30px 0 clamp(45px, 6vw, 90px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: clamp(36px, 5vw, 76px);
 }
-.portfolio-trail a { color: inherit; text-decoration: none; }
-.portfolio-trail a:hover strong { text-decoration: underline; text-underline-offset: .15em; }
-.portfolio-trail span { display: block; font-size: 12px; color: #686660; }
-.portfolio-trail strong { display: block; font-size: clamp(21px, 3vw, 42px); letter-spacing: -.045em; line-height: 1.1; font-weight: 400; margin-top: 12px; }
-.portfolio-trail p { color: #55534e; font-size: 13px; line-height: 1.6; max-width: 38ch; margin: 10px 0 0; }
-@media (max-width: 1100px) { .portfolio-trail { margin-left: 208px; } }
-@media (max-width: 760px) {
-  .portfolio-trail { margin-left: 0; }
+.portfolio-trail a {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+  font-size: clamp(18px, 2vw, 32px);
+  letter-spacing: -.035em;
+  line-height: 1.15;
+  transition: color .18s;
 }
+.portfolio-trail a:last-child { text-align: right; }
+.portfolio-trail a:first-child::before { content: '←'; }
+.portfolio-trail a:last-child::after { content: '→'; }
+.portfolio-trail a::before, .portfolio-trail a::after { font-size: .75em; }
+.collection-page footer .project-top { cursor: pointer; background: none; border: none; color: inherit; font: inherit; font-size: 13px; letter-spacing: 0; padding-block: 12px; }
+.collection-page .project-facts .try-link { border: 0; padding-bottom: 0; }
+.portfolio-trail a:is(:hover,:focus-visible), .collection-page footer .project-top:hover { color: #bd4a20; }
+.collection-page .project-facts .try-link:hover { text-decoration: underline; text-underline-offset: .2em; }

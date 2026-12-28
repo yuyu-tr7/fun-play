@@ -315,7 +315,7 @@ function App(){
  {current.slug==='enter'?<EnterCase/>:current.slug==='opus-clip'?<OpusCase/>:current.slug==='particle-object'?<MarkCase/>:current.slug==='floating-type'?<NodeCanvasCase/>:(current.slug==='framia'||current.slug==='asciify')?<FramiaExperience/>:<CollectionDetail key={current.slug} current={current} navigate={navigate}/>}
  </>}
  {current && <PortfolioTrail slug={current.slug==='framia'?'asciify':current.slug} navigate={navigate}/>}
- {section !== 'Play' && <footer><a href="/" onClick={e=>navigate(e,'/')}>Fun &amp; Play</a><p>Made for a moment of curiosity.</p><span className="footer-year">2026</span></footer>}
+ {section !== 'Play' && <footer><a href="/" onClick={e=>navigate(e,'/')}>Fun &amp; Play</a>{current ? <button type="button" className="project-top" onClick={()=>window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})}>Back to top</button> : <p>Made for a moment of curiosity.</p>}<span className="footer-year">2026</span></footer>}
  </main>
 }
 if (window.location.pathname === '/collections/ascii-object') {
