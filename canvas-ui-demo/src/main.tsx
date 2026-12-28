@@ -55,7 +55,7 @@ function ParticleDemo(){
 }
 const allCollections = [
  {slug:'floating-type', title:'Node canvas', category:'Workflow design', note:'Connect ideas, models and media in one visual workflow.', number:'01'},
- {slug:'asciify', title:'Framia landing page', category:'Web design', note:'A playful introduction to Framia and its creative tools.', number:'02'},
+ {slug:'asciify', title:'Framia MCP Promo', category:'Web design', note:'A quick tour of Framia’s creative tools inside an AI chat.', number:'02'},
  {slug:'particle-object', title:'Mark', category:'Product & web design', note:'A place for the words and thoughts you want to keep.', number:'03'},
  {slug:'enter', title:'Enter', category:'Vibe coding', note:'Build a website with chat, preview and code in one workspace.', number:'04'},
  {slug:'opus-clip', title:'OpusClip', category:'Video editing', note:'Edit clips with a transcript and timeline.', number:'05'},

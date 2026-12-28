@@ -34,15 +34,12 @@
 .node-community-views{display:grid;gap:36px}.node-community-views figcaption{max-width:600px;margin-top:20px}.node-community-views h3{font-size:clamp(20px,2vw,28px);line-height:1.25;font-weight:400;letter-spacing:-.03em;color:#222;margin:0 0 12px}.node-community-views figcaption p{font-size:13px;line-height:1.8;color:#888;margin:0}
 
 /* The Node canvas case uses one full-width image as its opening. */
-.node-case:has(.node-case-hero) .portfolio-project-title-single {
+.node-case:has(.node-case-hero) .portfolio-project-title {
   display: block;
   padding-block: clamp(32px, 4.5vw, 72px) clamp(28px, 3.2vw, 52px);
 }
-.node-case:has(.node-case-hero) .portfolio-project-title-single h1 {
+.node-case:has(.node-case-hero) .portfolio-project-title h1 {
   font-size: clamp(52px, 7vw, 102px);
-  text-transform: none;
-  letter-spacing: -.065em;
-  line-height: .96;
 }
 .node-case:has(.node-case-hero) .portfolio-project-heading > p {
   max-width: 51ch;
@@ -127,7 +124,7 @@
 }
 @media (max-width: 760px) {
   .node-case:has(.node-case-hero) .portfolio-project-heading { display: block; }
-  .node-case:has(.node-case-hero) .portfolio-project-title-single h1 { font-size: clamp(42px, 10.7vw, 65px); }
+  .node-case:has(.node-case-hero) .portfolio-project-title h1 { font-size: clamp(42px, 10.7vw, 65px); }
   .node-case:has(.node-case-hero) .portfolio-project-heading > p { margin-top: 14px; }
   .node-case:has(.node-case-hero) .project-index {
     display: grid;

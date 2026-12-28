@@ -46,15 +46,15 @@ export function FramiaExperience() {
     <ProjectHeading slug="asciify"/>
     <div className="project-layout">
       <aside className="project-facts">
-        <div className="fact-about"><span>About</span><p>A landing page and setup guide for using Framia inside the AI conversation you already have open.</p></div>
+        <div className="fact-about"><span>About</span><p>This promo page shows how to create images and videos in an AI chat, then walks readers through connecting Framia MCP.</p></div>
         <dl><div><dt>Collection</dt><dd>Creative workflows</dd></div><div><dt>Focus</dt><dd>Product introduction & setup</dd></div></dl>
         <a className="try-link" href={liveUrl} target="_blank" rel="noreferrer">Visit live site ↗</a>
       </aside>
 
       <div className="project-media">
         <section id="plugin-hero" data-mcp-section className="project-panel">
-          <div className="panel-caption"><span>LANDING PAGE</span><span>FRAMIA MCP</span></div>
-          <Capture src={sections[0].image} alt="Framia MCP landing page with floating creative work and AI platform icons" hero/>
+          <div className="panel-caption"><span>PRODUCT PROMO</span><span>FRAMIA MCP</span></div>
+          <Capture src={sections[0].image} alt="Framia MCP promo page with floating creative work and AI platform icons" hero/>
           <div className="mcp-chapter-copy">
             <h2>Framia MCP for any AI</h2>
             <p>Create images and videos in the AI conversation you already use. Connect your platform, make a first result, then continue on the canvas.</p>
@@ -89,7 +89,7 @@ export function FramiaExperience() {
         </section>
 
         <section id="plugin-closing" data-mcp-section className="project-panel">
-          <Capture src={sections[5].image} alt="Closing collage from the Framia landing page"/>
+          <Capture src={sections[5].image} alt="Closing collage from the Framia promo page"/>
           <div className="mcp-chapter-copy mcp-after-capture"><h2>Try Framia</h2><a href={setupUrl} target="_blank" rel="noreferrer">Choose your setup method ↗</a></div>
         </section>
       </div>
