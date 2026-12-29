@@ -3,7 +3,18 @@
 
 @media (max-width: 760px) {
   .node-case.opus-case:has(.node-case-hero) .project-index {
-    grid-template-columns: repeat(2, 38px);
+    grid-template-columns: repeat(3, 38px);
     justify-content: center;
   }
 }
+
+.opus-case .node-feature-grid img { display: block; width: 100%; height: auto; }
+.opus-case .node-feature-grid h3 {
+  margin: 16px 0 8px;
+  color: #222;
+  font-size: clamp(18px, 1.6vw, 24px);
+  font-weight: 400;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+}
+.opus-case .node-feature-grid figcaption p { color: #626262; line-height: 1.6; }

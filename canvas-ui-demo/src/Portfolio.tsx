@@ -15,7 +15,7 @@ const projects = [
   },
   {
     slug: 'particle-object', title: 'Mark', number: '03', chapter: 'Reading and recall',
-    summary: 'Scan a line from a printed book, add a note, and find both in the Mark app.',
+    summary: 'Mark pairs a handheld scanner that doubles as a bookmark with a companion app for saving passages and adding notes.',
   },
   {
     slug: 'enter', title: 'Enter', number: '04', chapter: 'Editing and iteration',

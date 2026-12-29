@@ -219,20 +219,20 @@
     --home-gutter: 4vw;
     --home-title-size: min(5.55vw, 10svh);
     --rail-size: clamp(14px, 1.1vw, 24px);
-    --row-height: clamp(28px, 3.6svh, 32px);
-    --rail-width: clamp(180px, 15vw, 230px);
-    --rail-top: calc(55% - 2.5 * var(--row-height));
+    --row-height: clamp(30px, 3.8svh, 52px);
+    --rail-width: clamp(180px, 17vw, 370px);
+    --rail-top: calc(54% - 2.1 * var(--row-height));
   }
   .collection-home .masthead, .collection-home .reel-bottom { inset-inline: var(--home-gutter); }
   .collection-home .reel-scroll { height: 440svh; }
   .collection-home .reel-intro {
-    inset: auto auto calc(100% - var(--rail-top) + 6px) var(--home-gutter);
+    inset: auto auto calc(100% - var(--rail-top) + .65vw) var(--home-gutter);
     width: var(--rail-width);
     pointer-events: none;
   }
-  .collection-home .reel-intro > .eyebrow { font-size: 10px; letter-spacing: .1em; color: #737370; }
+  .collection-home .reel-intro > .eyebrow { font-size: clamp(10px,.69vw,13px); letter-spacing: .1em; color: #737370; }
   .collection-home .reel-info .eyebrow {
-    font-size: clamp(10px, .72vw, 16px);
+    font-size: clamp(10px,.69vw,13px);
     text-transform: uppercase;
     letter-spacing: .12em;
     color: #696966;
@@ -249,10 +249,10 @@
   }
   .collection-home .reel-title-spacer { display: none; }
   .collection-home .reel-stage {
-    inset: 15% 0 4%;
+    inset: 13% 0 5%;
     perspective: 110vw;
   }
-  .collection-home .reel-card { left: 49%; width: min(45vw, 76svh); max-width: none; }
+  .collection-home .reel-card { left: 49%; width: min(46vw, 78svh); max-width: none; }
 
   .reel-directory {
     display: grid;
@@ -261,7 +261,7 @@
     top: var(--rail-top);
     left: var(--home-gutter);
     width: var(--rail-width);
-    font-size: clamp(13px, .9vw, 15px);
+    font-size: clamp(13px, 1vw, 22px);
   }
   .reel-directory button {
     display: grid;
@@ -279,7 +279,7 @@
     transition: color .2s;
   }
   .reel-directory span {
-    font: 10px ui-monospace, monospace;
+    font: .72em ui-monospace, monospace;
     color: #868683;
   }
   .reel-directory button::after {
@@ -295,11 +295,11 @@
   .reel-directory button[aria-current]::after { transform: scaleX(1); }
   .reel-directory button:is(:hover,:focus-visible) { color: #393936; }
   .reel-directory button[aria-current], .reel-directory button[aria-current] span { color: #111; }
-  .collection-home .reel-info-window { top: 55%; right: var(--home-gutter); width: 20%; height: 0; }
-  .collection-home .reel-info { top: 0; translate: 0 -50%; text-align: left; }
-  .collection-home .reel-info h2 { margin-top: .55em; font-size: 2.55vw; letter-spacing: -.02em; line-height: 1.1; text-wrap: balance; }
+  .collection-home .reel-info-window { top: calc(var(--rail-top) - .65vw - 1.4em); right: var(--home-gutter); width: 20%; font-size: clamp(10px,.69vw,13px); height: 0; }
+  .collection-home .reel-info { top: 0; translate: none; text-align: left; }
+  .collection-home .reel-info h2 { margin: .38em 0 0; font-size: 2.55vw; letter-spacing: -.02em; line-height: 1.1; text-wrap: balance; }
   .collection-home .reel-dash { display: none; }
-  .collection-home .reel-info-window .reel-info p { margin: 1.1em 0 1.8em; font-size: var(--rail-size); max-width: 28ch; color: #565654; line-height: 1.55; }
+  .collection-home .reel-info-window .reel-info p { margin: .8em 0 1.3em; font-size: var(--rail-size); max-width: 28ch; color: #565654; line-height: 1.55; }
   .collection-home .reel-info > a { font-size: clamp(13px,.95vw,24px); }
   .collection-home .reel-blend-count { left: var(--home-gutter); bottom: max(78px, 9svh); align-items: flex-start; gap: 12px; }
   .collection-home .reel-blend-count strong { font-size: clamp(42px, min(4vw, 6.8svh), 72px); letter-spacing: -.075em; }
@@ -362,26 +362,46 @@
   .collection-home .reel-blend-count > span { font-size: 11px; margin-top: 2px; }
 }
 @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
-  .collection-home .reel-viewport { min-height: 540px; }
+  .collection-home .reel-viewport { min-height: 540px; --preview-width: min(calc(100vw - 44px), 56svh); }
+  .collection-home .reel-scroll { height: 420svh; }
   .collection-home .reel-intro { top: 84px; left: 22px; }
   .collection-home .reel-intro .eyebrow { font-size: 10px; }
   .collection-home .reel-overlay-title { top: 106px; left: 22px; font-size: min(9.5vw, 7.5svh); }
   .collection-home .reel-stage { inset: 0; perspective: 1200px; }
-  .collection-home .reel-card { top: 43%; left: 50%; width: min(85vw, 57svh); }
-  .collection-home .reel-info-window { inset: 65% 22px auto; width: auto; height: auto; }
+  .collection-home .reel-card { top: 41%; left: 50%; width: var(--preview-width); }
+  .collection-home .reel-info-window { inset: calc(41% + var(--preview-width) * .32 + 28px) 22px auto; width: auto; height: auto; }
   .collection-home .reel-info { text-align: left; inset: 0 0 auto; width: 100%; }
   .collection-home .reel-info .eyebrow { font-size: 10px; }
   .collection-home .reel-info h2 { font-size: clamp(25px,4svh,36px); margin: 8px 0; line-height: 1; }
   .collection-home .reel-info p { max-width: 32ch; margin: 0 0 14px; font-size: 14px; color: #646462; }
   .collection-home .reel-info > a { font-size: 14px; }
   .collection-home .reel-dash { display: none; }
-  .collection-home .reel-blend-count { inset: 65% 22px auto auto; gap: 5px; align-items: baseline; }
+  .collection-home .reel-blend-count { inset: calc(41% + var(--preview-width) * .32 + 28px) 22px auto auto; gap: 5px; align-items: baseline; }
   .collection-home .reel-blend-count strong { font-size: 22px; letter-spacing: -.02em; }
   .collection-home .reel-blend-count > span { font-size: 10px; }
   .collection-home .reel-bottom { bottom: 18px; }
   @media (max-height: 680px) {
     .collection-home .reel-info-window,.collection-home .reel-blend-count { top: 64%; }
     .collection-home .reel-info p { display: none; }
-    .collection-home .reel-card { width: 49svh; top: 45%; }
+    .collection-home .reel-card { width: min(49svh, 85vw); top: 45%; }
   }
+}
+
+@media (min-width: 761px) and (max-width: 979px) and (prefers-reduced-motion: no-preference),
+       (min-width: 761px) and (max-height: 669px) and (prefers-reduced-motion: no-preference) {
+  .collection-home .reel-scroll { height: 420svh; }
+  .collection-home .reel-intro { top: 86px; left: 5vw; }
+  .collection-home .reel-overlay-title { top: 108px; left: 5vw; font-size: min(6.8vw, 9svh); }
+  .collection-home .reel-stage { inset: 12% 0 4%; }
+  .collection-home .reel-card { left: 34%; width: min(56vw, 78svh); }
+  .collection-home .reel-info-window { right: 5vw; top: 54%; width: 27%; height: 0; }
+  .collection-home .reel-info { top: 0; translate: 0 -50%; text-align: left; }
+  .collection-home .reel-info h2 { margin: 12px 0; line-height: 1.08; font-size: 3.2vw; }
+  .collection-home .reel-info p { font-size: 14px; margin: 0 0 18px; }
+  .collection-home .reel-info > a { font-size: 13px; }
+  .collection-home .reel-dash { display: none; }
+  .collection-home .reel-blend-count { left: 68%; bottom: 74px; }
+  .collection-home .reel-bottom { inset-inline: 68% 5%; gap: 16px; }
+  .collection-home .reel-progress { flex: 1; }
+  .collection-home .reel-bottom > span:first-child { white-space: nowrap; }
 }
