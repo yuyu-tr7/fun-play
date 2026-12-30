@@ -102,19 +102,18 @@ function CollectionReel({navigate,scroll}:{scroll:React.RefObject<Lenis | null>;
   const cards=Array.from(root.current!.querySelectorAll<HTMLElement>('.reel-card'));
   const bendRows=cards.map(card=>Array.from(card.querySelectorAll<SVGElement>('[data-bend-row]')));
   const labels=Array.from(root.current!.querySelectorAll<HTMLElement>('.reel-info'));
-  const bar=root.current!.querySelector<HTMLElement>('.reel-progress i');
+
   const hover=cards.map(()=>({x:0,y:0,z:0,tx:0,ty:0,tz:0}));
   let currentIndex=0;
   const compact = matchMedia('(max-width: 760px)');
   const paint=(p:number)=>{
-   const pitch = compact.matches ? 126 : 133;
+   const pitch = compact.matches ? 126 : 121;
    const drift = Math.tanh(velocity * .28);
    cards.forEach((card,i)=>{
     const o = i - p;
     const distance = Math.abs(o);
     const h = hover[i];
     const rows = bendRows[i];
-    // Keep the outgoing image opaque under the difference-blended headline.
     const fade = compact.matches ? Math.max(0, 1 - distance * 1.4)
       : o < 0 ? 1 - MathUtils.smoothstep(distance, 1, 1.75)
       : Math.max(0, 1 - distance * .57);
@@ -123,7 +122,7 @@ function CollectionReel({navigate,scroll}:{scroll:React.RefObject<Lenis | null>;
     card.style.zIndex = String(10 - Math.round(distance * 3));
     if (!fade && !reduced.matches) return;
     // Adjacent bands meet on the same curve, including while scrolling in reverse.
-    const bow = reduced.matches ? 0 : 41 + 23 * Math.min(distance,1) + 25 * drift + 15 * h.x;
+    const bow = reduced.matches ? 0 : 10 + 18 * Math.min(distance,1) + 42 * Math.abs(drift) + 9 * h.x;
     const height = Number(rows[0]?.dataset.bendHeight);
     const offset = (t:number) => bow * (4 * t * (1 - t) - .5);
     rows.forEach((row,j)=>{
@@ -133,17 +132,17 @@ function CollectionReel({navigate,scroll}:{scroll:React.RefObject<Lenis | null>;
       const x = offset(start) - slope * start * height;
       row.setAttribute('transform',`matrix(1 0 ${slope} 1 ${x} 0)`);
     });
-    const x = Math.sin(o*.9) * (compact.matches ? -8 : -14);
-    const depth = 22 - Math.pow(distance,1.4)*245 + h.z*28;
-    card.style.transform = `translate(-50%, -50%) translateX(${x}%) translateY(${o*pitch}%) translateZ(${depth}px)
-      rotateX(${o*6+drift*2-h.y*3}deg) rotateY(${-6+o*19+h.x*4}deg) rotateZ(${-1.4+o*6-drift}deg)`;
+    const x = Math.sin(o*.9) * (compact.matches ? -8 : o < 0 ? -22 : -14);
+    const depth = Math.max(-650, -Math.pow(distance,1.4)*190) + h.z*24;
+    card.style.transform = `translate(-50%, -50%) translateX(${x}%) translateY(${o*pitch}%) translateZ(${depth}px) scale(${o < 0 && !compact.matches ? 1 - .09 * MathUtils.smoothstep(distance, .5, 1) : 1})
+      rotateX(${o*6+drift*2-h.y*3}deg) rotateY(${-1+o*15+h.x*3}deg) rotateZ(${-.65+o*5-drift}deg)`;
    });
    labels.forEach((label,i)=>{
     const distance=i-p;
     label.style.transform=`translateY(${distance*32}px)`;
     label.style.opacity=String(Math.max(0,1-Math.pow(Math.min(1,Math.abs(distance)*.85),2)));
    });
-   if(bar)bar.style.transform=`scaleX(${(p+1)/collections.length})`;
+
    const index=Math.round(p);if(index!==currentIndex){currentIndex=index;setActive(index)}
   };
   let frame=0, target=0, value=0, velocity=0, last=0;
@@ -185,8 +184,8 @@ function CollectionReel({navigate,scroll}:{scroll:React.RefObject<Lenis | null>;
   return()=>{reduced.removeEventListener("change",update);cleanups.forEach(cleanup=>cleanup());cancelAnimationFrame(frame);window.removeEventListener('scroll',update);window.removeEventListener('resize',update)};
  },[]);
  return <section className="reel-scroll" ref={root} aria-label="Scroll through collections"><div className="reel-viewport">
- <div className="reel-intro"><span className="eyebrow">SELECTED PROJECTS</span><div className="reel-title-spacer" aria-hidden="true"/></div>
- <ReelTitle/>
+ <div className="reel-intro"><span className="eyebrow">INDEX</span><div className="reel-title-spacer" aria-hidden="true"/></div>
+ <div className="reel-brand"><ReelTitle/></div>
  <StudioDoor enter={e=>navigate(e,"/play")}/>
  <nav className="reel-directory" aria-label="Selected work">
   {collections.map((project,index)=>
@@ -200,7 +199,7 @@ function CollectionReel({navigate,scroll}:{scroll:React.RefObject<Lenis | null>;
   }}><div className="reel-cover" style={{viewTransitionName:`art-${c.slug}`}}>{c.slug==='floating-type'?<BendingCover src="/images/collection-01-cover.png" alt="Framia creative workflow canvas"/>:c.slug==='asciify'?<BendingCover src="/images/collection-02-cover.png" alt="Framia MCP — For any AI" ratio={3020/1593} trimTop={1600*11/3020}/>:c.slug==='framia'?<BendingCover src="/images/asciify-cover.png" alt="Advanced Layouts — graphic design composition"/>:c.slug==='particle-object'?<BendingCover src="/images/mark-website.png" alt="Mark — Keep what inspires you" ratio={1440/900}/>:<Preview slug={c.slug}/>}</div><div className="reel-card-foot"><span>{c.number} — {c.title}</span><span>Open ↗</span></div></a>})}</div>
  <div className="reel-info-window">{collections.map((c,i)=>{const offset=i-progress;return <div className="reel-info" key={c.slug} style={{transform:`translateY(${offset*32}px)`,visibility:i===active?'visible':'hidden',pointerEvents:i===active?'auto':'none'}} aria-hidden={i!==active}><span className="eyebrow">{c.category}</span><h2>{c.title}</h2><span className="reel-dash">—</span><p>{c.note}</p><a tabIndex={i===active?0:-1} href={collectionHref(c.slug)} onClick={e=>navigate(e,collectionHref(c.slug))} aria-label="View project"><span className="play-link-type" aria-hidden="true">{Array.from('View project').map((letter,j)=><span className="play-letter" key={j} style={{transitionDelay:`${j*12}ms`}}><span>{letter===' '?'\u00a0':letter}</span><span>{letter===' '?'\u00a0':letter}</span></span>)}</span><span className="play-link-arrow" aria-hidden="true">↗</span></a></div>})}</div>
  <div className="reel-blend-count" aria-label={`Collection ${active+1} of ${collections.length}`}><strong>{String(active+1).padStart(2,'0')}</strong><span>/ {String(collections.length).padStart(2,'0')}</span></div>
- <div className="reel-bottom"><span>SCROLL TO EXPLORE ↓</span><span className="reel-progress"><i style={{transform:`scaleX(${(progress+1)/collections.length})`}}/></span></div>
+ <div className="reel-bottom"><span>SCROLL TO EXPLORE ↓</span></div>
  </div></section>
 }
 function CollectionDetail({current,navigate}:{current:typeof collections[number];navigate:(e:React.MouseEvent<HTMLAnchorElement>,to:string)=>void}) {

@@ -3,7 +3,7 @@
 .studio-nav { display: flex; align-items: center; gap: clamp(22px, 2.7vw, 54px); font-size: clamp(15px, 1.05vw, 21px); letter-spacing: -.035em; }
 .studio-nav a { padding-block: 12px; position: relative; color: #777; transition: color .2s; }
 .studio-nav a:hover, .studio-nav a[aria-current] { color: #111; }
-.studio-nav a::before { content: ''; position: absolute; background: #ef662e; left: -.72em; top: 50%; width: .36em; height: .36em; border-radius: 50%; transform: translateY(-50%) scale(0); transition: transform .2s; }
+.studio-nav a::before { content: ''; position: absolute; background: #ff5728; left: -.72em; top: 50%; width: .36em; height: .36em; border-radius: 50%; transform: translateY(-50%) scale(0); transition: transform .2s; }
 .studio-nav a[aria-current]::before { transform: translateY(-50%) scale(1); }
 .studio-page .wordmark::after, .collection-page .wordmark::after { content: ''; display: inline-block; width: .16em; height: .16em; margin-left: .1em; border-radius: 50%; background: #ef662e; }
 @media(max-width:700px) {
@@ -71,7 +71,6 @@
   .about-practice section p { grid-column: 2; }
   .about-practice h2 { font-size: 1.15em; }
 }
-.collection-home .studio-nav a::before { background: currentColor; }
 
 
 .studio-brand { display: block; white-space: nowrap; font-size: 18px; font-weight: 500; }
@@ -89,12 +88,12 @@
 
 /* A shared paper tone for the three index views. */
 :root { --folio-paper:#faf9f6; --folio-ink:#21211f; --folio-accent:#e95a26; }
+.studio-page { --folio-paper: #fff; }
 .studio-page, .collection-home, .collection-home .reel-viewport,
 .collection-home > footer, .studio-page > footer {
   background:var(--folio-paper);
   color:var(--folio-ink);
 }
-.studio-nav a::before { background:currentColor }
 .about-heading > div:first-child, .collection-home .reel-info .eyebrow,
 .collection-home .reel-intro > .eyebrow {
   font:400 clamp(10px,.69vw,13px)/1.4 ui-monospace,monospace;
@@ -104,3 +103,11 @@
 .about-studio h2 { font-family:Coconat,Georgia,serif; font-size:1.46em; }
 .about-profile p { line-height:1.33; letter-spacing:-.012em }
 .collection-home .reel-info>a { color:var(--folio-accent) }
+
+.collection-page .masthead { height: 76px; }
+@media (max-width: 700px) {
+  .collection-page .masthead { height: 70px; margin-inline: calc(22px - 4vw); }
+}
+@media (max-width: 650px) {
+  .collection-page .masthead { margin-inline: 0; }
+}
